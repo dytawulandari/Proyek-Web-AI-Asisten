@@ -553,7 +553,7 @@
       color: #9CA3AF;
     }
 
-    /* Floating AI Agent (KITA) */
+    /* Floating Agent AI (KITA) */
     .kita-fab {
       position: fixed;
       right: 22px;
@@ -583,10 +583,10 @@
       position: fixed;
       right: 22px;
       bottom: 84px;
-      width: 470px;
+      width: 520px;
       max-width: calc(100vw - 24px);
-      height: 560px;
-      max-height: calc(100vh - 110px);
+      height: 78vh;
+      max-height: 760px;
       background: #fff;
       border: 1px solid #FBCFE8;
       border-radius: 18px;
@@ -595,6 +595,12 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .kita-panel.expanded {
+      width: 680px;
+      height: 86vh;
+      max-height: 880px;
     }
 
     .kita-panel.open {
@@ -621,15 +627,26 @@
       opacity: 0.92;
     }
 
-    .kita-close {
+    .kita-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kita-icon-btn {
       background: rgba(255, 255, 255, 0.2);
       border: none;
       color: #fff;
-      width: 30px;
       height: 30px;
+      padding: 0 9px;
       border-radius: 8px;
-      font-size: 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .kita-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.32);
     }
 
     .kita-quick {
@@ -665,15 +682,15 @@
       background: var(--bg-light);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .msg {
-      max-width: 88%;
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 0.88rem;
-      line-height: 1.48;
+      max-width: 92%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.6;
       white-space: pre-line;
     }
 
@@ -696,20 +713,25 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent-kita-dark);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
+      display: none;
+    }
+
+    .kita-panel.show-trace .msg-trace {
+      display: block;
     }
 
     .msg-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .kita-typing {
       font-size: 0.78rem;
       color: var(--text-muted);
-      padding: 4px 14px;
+      padding: 6px 14px;
       background: var(--bg-light);
       display: none;
     }
@@ -763,9 +785,12 @@
       nav {
         gap: 12px;
       }
-      .kita-panel {
+      .kita-panel,
+      .kita-panel.expanded {
         right: 12px;
         bottom: 78px;
+        width: calc(100vw - 24px);
+        height: 76vh;
       }
       .kita-fab {
         right: 14px;
@@ -814,7 +839,7 @@
         </p>
         <div class="hero-actions">
           <a href="#jadwal" class="btn btn-primary">Lihat Jadwal Dokter</a>
-          <button type="button" class="btn btn-kita" onclick="openKita('Halo KITA, saya butuh arahan poli.')">Buka Agent AI (KITA)</button>
+          <button type="button" class="btn btn-kita" onclick="openKita('Halo KITA, saya ingin tahu jadwal poli kandungan.')">Buka Agent AI (KITA)</button>
           <a href="#informasi" class="btn btn-outline">Alur Pendaftaran</a>
         </div>
       </div>
@@ -928,21 +953,25 @@
         <strong>KITA — Agent AI RS DARIKITA</strong>
         <span>by Dyta Wulandari • 26.0.TM.560</span>
       </div>
-      <button class="kita-close" type="button" onclick="toggleKita()" aria-label="Tutup">&times;</button>
+      <div class="kita-controls">
+        <button class="kita-icon-btn" type="button" onclick="toggleTrace()" title="Tampilkan/Sembunyikan trace tool">Trace</button>
+        <button class="kita-icon-btn" type="button" onclick="toggleExpand()" title="Perbesar panel chat">Lebar</button>
+        <button class="kita-icon-btn" type="button" onclick="toggleKita()" aria-label="Tutup">&times;</button>
+      </div>
     </div>
 
     <div class="kita-quick">
+      <button class="quick-chip" type="button" onclick="sendQuick('Jadwal Poli Kandungan')">Poli Kandungan</button>
       <button class="quick-chip" type="button" onclick="sendQuick('Jadwal Penyakit Dalam')">Penyakit Dalam</button>
-      <button class="quick-chip" type="button" onclick="sendQuick('Jadwal Poli Anak')">Poli Anak</button>
       <button class="quick-chip" type="button" onclick="sendQuick('Daftar Poli Gigi')">Draf Daftar</button>
       <button class="quick-chip" type="button" onclick="sendQuick('Reset semua jadwal')">Reset Filter</button>
     </div>
 
     <div class="kita-messages" id="kitaMessages"></div>
-    <div class="kita-typing" id="kitaTyping">Agent KITA sedang merencanakan &amp; memanggil tool lokal...</div>
+    <div class="kita-typing" id="kitaTyping">KITA sedang meninjau jadwal lokal dan menyiapkan jawaban...</div>
 
     <form class="kita-input-area" onsubmit="handleKitaSubmit(event)">
-      <input type="text" id="kitaInput" placeholder="Tulis keluhan, poli, jadwal, atau 'daftar'..." autocomplete="off" />
+      <input type="text" id="kitaInput" placeholder="Tanyakan jadwal poli, keluhan, info BPJS, atau 'daftar'..." autocomplete="off" />
       <button class="btn btn-kita btn-sm" type="submit">Kirim</button>
     </form>
   </div>
@@ -1118,26 +1147,26 @@
     document.getElementById("dayFilter").addEventListener("change", renderSchedules);
 
     // =========================================================================
-    // 4. AGENT AI (KITA) — STATE, PLANNER, TOOL CALLING & ACTION BUTTONS
+    // 4. AGENT AI (KITA) — STATE, PLANNER, TOOL CALLING & BALASAN MANUSIAWI
     // =========================================================================
     const sessionHistory = [];
     let isKitaInitialized = false;
 
     const agentState = {
-      pendingRegistration: null, // { poli, hari, dokter, nama }
+      pendingRegistration: null,
       lastDraftUrl: ""
     };
 
     const sapaanList = [
-      "Halo! Saya KITA, Agent AI lokal RS DARIKITA.",
-      "Hai, selamat datang di RS DARIKITA! KITA siap membantu.",
-      "Halo, semoga hari Anda sehat selalu. Saya KITA, ada yang bisa saya bantu?"
+      "Halo, saya KITA dari RS DARIKITA. Senang bisa membantu Anda hari ini.",
+      "Selamat datang di RS DARIKITA! Saya KITA, siap bantu cek jadwal dokter dan alur kunjungan.",
+      "Halo, semoga Anda sehat selalu. Ada jadwal poli atau keluhan umum yang ingin kita cek bersama?"
     ];
 
     const penutupList = [
-      "Kalau ada keluhan lain atau mau cek hari berbeda, beri tahu KITA ya.",
-      "Perlu informasi alur pendaftaran atau jadwal poli lainnya?",
-      "Jika keluhan terasa berat atau darurat, segera menuju IGD 24 Jam (021) 555-0199 ya."
+      "Jika Anda ingin mengecek hari lain atau menyiapkan draf konfirmasi ke admin, beri tahu saya saja.",
+      "Silakan beri tahu kalau ada dokter atau informasi BPJS/besuk lain yang perlu dipastikan.",
+      "Apabila keluhan terasa berat atau mendadak, jangan ragu langsung ke IGD 24 Jam (021) 555-0199."
     ];
 
     const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1193,6 +1222,14 @@
       }
     }
 
+    function toggleExpand() {
+      document.getElementById("kitaPanel").classList.toggle("expanded");
+    }
+
+    function toggleTrace() {
+      document.getElementById("kitaPanel").classList.toggle("show-trace");
+    }
+
     function openKita(prefilledText = "") {
       const panel = document.getElementById("kitaPanel");
       if (!panel.classList.contains("open")) {
@@ -1211,7 +1248,7 @@
       isKitaInitialized = true;
       addMessage(
         "bot",
-        `${pickRandom(sapaanList)}\n\nKITA bisa memfilter jadwal di halaman utama, mengecek JSON lokal, dan menyusun draf pendaftaran WA bertahap.`,
+        `${pickRandom(sapaanList)}\n\nAnda bisa bertanya dengan bahasa sehari-hari, misalnya:\n• "Kapan jadwal poli kandungan?"\n• "Saya sering maag, cocok ke poli mana?"\n• "Saya mau daftar poli gigi"\n• "Info BPJS atau jam besuk"`,
         "Agent siap • Mode lokal"
       );
     }
@@ -1273,13 +1310,13 @@
         typing.style.display = "none";
         const result = runAgentTurn(text);
         addMessage("bot", result.text, result.trace, result.actions || []);
-      }, 420);
+      }, 460);
     }
 
     function formatJadwalList(items) {
       return items.map(d =>
-        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
-      ).join("\\n");
+        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\n  Hari: ${d.hari} | Jam: ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} (${d.status})`
+      ).join("\n");
     }
 
     function detectPoli(q) {
@@ -1289,20 +1326,35 @@
       return "";
     }
 
+    function isExplicitRegistration(q) {
+      return /\b(daftar|booking|reservasi|antre|antrian|konfirmasi\s*wa)\b/.test(q);
+    }
+
     function runAgentTurn(rawInput) {
       const q = rawInput.toLowerCase();
 
+      // 1. Kelanjutan alur pendaftaran multi-turn
       if (agentState.pendingRegistration) {
         if (q.includes("batal") || q.includes("cancel")) {
           agentState.pendingRegistration = null;
-          return { trace: "state.clear()", text: "Draf pendaftaran dibatalkan. Ada hal lain yang ingin Anda cek?" };
+          return {
+            trace: "state.clear()",
+            text: "Baik, draf pendaftaran sudah saya batalkan. Kalau nanti Anda ingin cek jadwal atau mulai lagi, tinggal beri tahu ya."
+          };
         }
+
         const reg = agentState.pendingRegistration;
         if (!reg.poli) {
           const p = detectPoli(q);
-          if (!p) return { trace: "waiting(poli)", text: "Sebutkan nama poli atau keluhan umum (mis. Penyakit Dalam, Anak, Gigi), atau ketik 'batal'." };
+          if (!p) {
+            return {
+              trace: "waiting(poli)",
+              text: "Supaya drafnya tepat, Anda ingin mendaftar ke poliklinik mana (misalnya Penyakit Dalam, Anak, Kandungan, atau Gigi)? Ketik 'batal' jika ingin berhenti."
+            };
+          }
           reg.poli = p;
         }
+
         if (!reg.hari) {
           const foundDay = hariList.find(h => q.includes(h));
           if (foundDay) {
@@ -1311,10 +1363,11 @@
             const matches = kitaTools.cariJadwal({ poli: reg.poli });
             return {
               trace: `cariJadwal(poli="${reg.poli}")`,
-              text: `Poli ${reg.poli} tercatat. Pilih hari yang tersedia:\n${formatJadwalList(matches)}`
+              text: `Poli ${reg.poli} sudah saya catat. Berikut jadwal yang ada di data lokal kami:\n\n${formatJadwalList(matches)}\n\nHari apa yang paling sesuai untuk rencana kunjungan Anda?`
             };
           }
         }
+
         if (!reg.nama) {
           reg.nama = rawInput.trim();
           const matches = kitaTools.cariJadwal({ poli: reg.poli, hari: reg.hari });
@@ -1325,7 +1378,7 @@
 
           return {
             trace: "susunDrafWA() + filterJadwalUI()",
-            text: `Draf pendaftaran dummy siap:\n• Nama: ${reg.nama}\n• Poli: ${reg.poli}\n• Hari: ${reg.hari}\n• Pesan: "${draft.pesan}"`,
+            text: `Terima kasih, ${reg.nama}. Draf konfirmasi pendaftaran (dummy) sudah saya siapkan dan halaman jadwal juga sudah disesuaikan:\n\n• Poliklinik: Poli ${reg.poli}\n• Hari Pilihan: ${reg.hari}${reg.dokter ? `\n• Dokter Acuan: ${reg.dokter}` : ""}\n• Draf Pesan: "${draft.pesan}"\n\nCatatan: datang sekitar 30 menit lebih awal dengan membawa identitas (serta rujukan aktif jika menggunakan BPJS).`,
             actions: [
               { label: "Buka WA Admin (Dummy)", onClick: () => window.open(draft.url, "_blank", "noopener") },
               { label: "Salin Pesan", onClick: () => navigator.clipboard?.writeText(draft.pesan) }
@@ -1334,31 +1387,37 @@
         }
       }
 
+      // 2. Informasi darurat, BPJS, jam besuk
       if (q.includes("igd") || q.includes("darurat") || q.includes("sesak berat") || q.includes("pingsan")) {
-        return { trace: "info(igd)", text: "🚨 IGD 24 Jam RS DARIKITA: (021) 555-0199. Jika darurat, segera menuju IGD terdekat." };
+        return {
+          trace: "info(igd)",
+          text: "Jika ada kondisi gawat darurat, sebaiknya tidak menunggu antrean poliklinik. IGD RS DARIKITA buka 24 jam di nomor (021) 555-0199, atau segera menuju fasilitas darurat terdekat."
+        };
       }
+
       if (q.includes("bpjs") || q.includes("asuransi")) {
-        return { trace: "info(bpjs)", text: `Informasi Asuransi & BPJS:\n- ${infoPelayanan.bpjs.poin.join("\n- ")}\n\n${pickRandom(penutupList)}` };
+        return {
+          trace: "info(bpjs)",
+          text: `Untuk layanan BPJS Kesehatan dan asuransi rekanan:\n- ${infoPelayanan.bpjs.poin.join("\n- ")}\n\n${pickRandom(penutupList)}`
+        };
       }
+
       if (q.includes("besuk") || q.includes("kunjung") || q.includes("jenguk")) {
-        return { trace: "info(besuk)", text: `Jam Besuk:\n- ${infoPelayanan.besuk.poin.join("\n- ")}\n\n${pickRandom(penutupList)}` };
+        return {
+          trace: "info(besuk)",
+          text: `Berikut jam besuk pasien rawat inap di RS DARIKITA:\n- ${infoPelayanan.besuk.poin.join("\n- ")}\n\n${pickRandom(penutupList)}`
+        };
       }
 
-      if (q.includes("daftar") || q.includes("booking") || q.includes("wa") || q.includes("whatsapp") || q.includes("admin")) {
-        const poli = detectPoli(q);
-        const dayRaw = hariList.find(h => q.includes(h));
-        const hari = dayRaw ? dayRaw.charAt(0).toUpperCase() + dayRaw.slice(1) : "";
-        agentState.pendingRegistration = { poli, hari, dokter: "", nama: "" };
-
-        if (!poli) return { trace: "startRegistration(step=poli)", text: "Baik, kita siapkan draf pendaftaran dummy. Anda ingin ke Poli apa?" };
-        if (!hari) return { trace: "startRegistration(step=hari)", text: `Poli ${poli} tercatat. Hari apa Anda berencana berkunjung?` };
-        return { trace: "startRegistration(step=nama)", text: `Poli ${poli} hari ${hari} tercatat. Siapa nama lengkap Anda untuk draf WA?` };
-      }
-
+      // 3. Reset filter
       if (q.includes("reset") || q.includes("semua jadwal")) {
-        return { trace: kitaTools.resetJadwalUI(), text: "Filter jadwal di halaman utama sudah direset ke semua data." };
+        return {
+          trace: kitaTools.resetJadwalUI(),
+          text: "Filter jadwal di halaman utama sudah saya kembalikan ke tampilan semua poliklinik dan hari. Silakan pilih jadwal yang ingin Anda tinjau."
+        };
       }
 
+      // 4. Pencarian nama dokter & poli/hari (diprioritaskan sebelum pendaftaran)
       const matchedDoctor = jadwalDokter.filter(d =>
         q.includes(d.nama_dokter.toLowerCase().split(",")[0].replace("dr. ", "").replace("drg. ", "").trim())
       );
@@ -1367,7 +1426,7 @@
         const trace = kitaTools.filterJadwalUI(d.spesialisasi_poli, d.hari, "", true);
         return {
           trace: `cariJadwal(dokter) + ${trace}`,
-          text: `Data JSON dokter:\n\n${formatJadwalList(matchedDoctor)}\n\n${pickRandom(penutupList)}`,
+          text: `Saya menemukan jadwal dokter tersebut pada dataset lokal dan sudah menyesuaikan tampilan di halaman utama:\n\n${formatJadwalList(matchedDoctor)}\n\n${pickRandom(penutupList)}`,
           actions: [
             { label: "Mulai Draf Daftar", onClick: () => sendMessage(`Daftar ${d.spesialisasi_poli} hari ${d.hari}`) }
           ]
@@ -1381,26 +1440,41 @@
       if (poli || hari) {
         const hasil = kitaTools.cariJadwal({ poli, hari });
         const trace = kitaTools.filterJadwalUI(poli, hari, "", true);
-        const disclaimer = "Catatan: KITA hanya memberi arahan poli awal, bukan diagnosis medis.";
+        const disclaimer = "Catatan: KITA hanya membantu mengarahkan ke poliklinik awal dan tidak menggantikan diagnosis dokter.";
 
         if (hasil.length === 0) {
           return {
             trace: `cariJadwal -> 0 + ${trace}`,
-            text: `Belum ada jadwal ${poli ? "Poli " + poli : ""}${hari ? " hari " + hari : ""} di dataset lokal.\n\n${disclaimer}\n${pickRandom(penutupList)}`
+            text: `Untuk ${poli ? "Poli " + poli : ""}${poli && hari ? " pada " : ""}${hari ? "hari " + hari : ""}, belum ada jadwal praktik yang tercatat di dataset lokal saat ini (poliklinik umum beroperasi Senin–Sabtu, 08:00–16:00 WIB).\n\n${disclaimer}\n${pickRandom(penutupList)}`
           };
         }
+
+        const pembuka = poli
+          ? `Untuk kebutuhan atau keluhan tersebut, rujukan awalnya mengarah ke Poli ${poli}. Di dataset lokal kami tercatat jadwal berikut (halaman sudah ikut difilter):`
+          : `Berikut jadwal praktik yang tercatat untuk hari ${hari} di dataset lokal kami (halaman sudah ikut difilter):`;
+
         return {
           trace: `cariJadwal(${hasil.length}) + ${trace}`,
-          text: `${poli ? `Arahan awal: Poli ${poli}.\n` : ""}Jadwal lokal (halaman sudah difilter):\n${formatJadwalList(hasil)}\n\n${disclaimer}\n${pickRandom(penutupList)}`,
+          text: `${pembuka}\n\n${formatJadwalList(hasil)}\n\n${disclaimer}\n${pickRandom(penutupList)}`,
           actions: poli ? [
             { label: `Draf Daftar ${poli}`, onClick: () => sendMessage(`Daftar ${poli}${hari ? " hari " + hari : ""}`) }
           ] : []
         };
       }
 
+      // 5. Pendaftaran eksplisit / WA admin
+      if (isExplicitRegistration(q) || q.includes("whatsapp") || q.includes("admin")) {
+        agentState.pendingRegistration = { poli: "", hari: "", dokter: "", nama: "" };
+        return {
+          trace: "startRegistration(step=poli)",
+          text: "Tentu, kita siapkan draf pendaftaran dummy secara singkat. Anda ingin berkunjung ke poliklinik apa (misalnya Penyakit Dalam, Anak, Kandungan, atau Gigi)?"
+        };
+      }
+
+      // 6. Fallback jujur
       return {
         trace: "fallback(no_tool)",
-        text: `Maaf, KITA belum menemukan data spesifik untuk "${rawInput}" di dataset lokal. Coba ketik "jadwal anak", "maag", "daftar gigi", "info igd", atau "reset".`
+        text: `Maaf, untuk pertanyaan "${rawInput}" saya belum menemukan rujukan spesifik di dataset lokal RS DARIKITA. Anda bisa menyebut nama poli (misalnya Kandungan atau Penyakit Dalam), keluhan umum, hari praktik, atau mengetik "info BPJS" / "daftar".`
       };
     }
 
