@@ -1211,7 +1211,7 @@
       isKitaInitialized = true;
       addMessage(
         "bot",
-        `${pickRandom(sapaanList)}\\n\\nKITA bisa memfilter jadwal di halaman utama, mengecek JSON lokal, dan menyusun draf pendaftaran WA bertahap.`,
+        `${pickRandom(sapaanList)}\n\nKITA bisa memfilter jadwal di halaman utama, mengecek JSON lokal, dan menyusun draf pendaftaran WA bertahap.`,
         "Agent siap • Mode lokal"
       );
     }
@@ -1278,7 +1278,7 @@
 
     function formatJadwalList(items) {
       return items.map(d =>
-        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
+        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
       ).join("\\n");
     }
 
@@ -1311,7 +1311,7 @@
             const matches = kitaTools.cariJadwal({ poli: reg.poli });
             return {
               trace: `cariJadwal(poli="${reg.poli}")`,
-              text: `Poli ${reg.poli} tercatat. Pilih hari yang tersedia:\\n${formatJadwalList(matches)}`
+              text: `Poli ${reg.poli} tercatat. Pilih hari yang tersedia:\n${formatJadwalList(matches)}`
             };
           }
         }
@@ -1325,7 +1325,7 @@
 
           return {
             trace: "susunDrafWA() + filterJadwalUI()",
-            text: `Draf pendaftaran dummy siap:\\n• Nama: ${reg.nama}\\n• Poli: ${reg.poli}\\n• Hari: ${reg.hari}\\n• Pesan: "${draft.pesan}"`,
+            text: `Draf pendaftaran dummy siap:\n• Nama: ${reg.nama}\n• Poli: ${reg.poli}\n• Hari: ${reg.hari}\n• Pesan: "${draft.pesan}"`,
             actions: [
               { label: "Buka WA Admin (Dummy)", onClick: () => window.open(draft.url, "_blank", "noopener") },
               { label: "Salin Pesan", onClick: () => navigator.clipboard?.writeText(draft.pesan) }
@@ -1338,10 +1338,10 @@
         return { trace: "info(igd)", text: "🚨 IGD 24 Jam RS DARIKITA: (021) 555-0199. Jika darurat, segera menuju IGD terdekat." };
       }
       if (q.includes("bpjs") || q.includes("asuransi")) {
-        return { trace: "info(bpjs)", text: `Informasi Asuransi & BPJS:\\n- ${infoPelayanan.bpjs.poin.join("\\n- ")}\\n\\n${pickRandom(penutupList)}` };
+        return { trace: "info(bpjs)", text: `Informasi Asuransi & BPJS:\n- ${infoPelayanan.bpjs.poin.join("\n- ")}\n\n${pickRandom(penutupList)}` };
       }
       if (q.includes("besuk") || q.includes("kunjung") || q.includes("jenguk")) {
-        return { trace: "info(besuk)", text: `Jam Besuk:\\n- ${infoPelayanan.besuk.poin.join("\\n- ")}\\n\\n${pickRandom(penutupList)}` };
+        return { trace: "info(besuk)", text: `Jam Besuk:\n- ${infoPelayanan.besuk.poin.join("\n- ")}\n\n${pickRandom(penutupList)}` };
       }
 
       if (q.includes("daftar") || q.includes("booking") || q.includes("wa") || q.includes("whatsapp") || q.includes("admin")) {
@@ -1367,7 +1367,7 @@
         const trace = kitaTools.filterJadwalUI(d.spesialisasi_poli, d.hari, "", true);
         return {
           trace: `cariJadwal(dokter) + ${trace}`,
-          text: `Data JSON dokter:\\n\\n${formatJadwalList(matchedDoctor)}\\n\\n${pickRandom(penutupList)}`,
+          text: `Data JSON dokter:\n\n${formatJadwalList(matchedDoctor)}\n\n${pickRandom(penutupList)}`,
           actions: [
             { label: "Mulai Draf Daftar", onClick: () => sendMessage(`Daftar ${d.spesialisasi_poli} hari ${d.hari}`) }
           ]
@@ -1386,12 +1386,12 @@
         if (hasil.length === 0) {
           return {
             trace: `cariJadwal -> 0 + ${trace}`,
-            text: `Belum ada jadwal ${poli ? "Poli " + poli : ""}${hari ? " hari " + hari : ""} di dataset lokal.\\n\\n${disclaimer}\\n${pickRandom(penutupList)}`
+            text: `Belum ada jadwal ${poli ? "Poli " + poli : ""}${hari ? " hari " + hari : ""} di dataset lokal.\n\n${disclaimer}\n${pickRandom(penutupList)}`
           };
         }
         return {
           trace: `cariJadwal(${hasil.length}) + ${trace}`,
-          text: `${poli ? `Arahan awal: Poli ${poli}.\\n` : ""}Jadwal lokal (halaman sudah difilter):\\n${formatJadwalList(hasil)}\\n\\n${disclaimer}\\n${pickRandom(penutupList)}`,
+          text: `${poli ? `Arahan awal: Poli ${poli}.\n` : ""}Jadwal lokal (halaman sudah difilter):\n${formatJadwalList(hasil)}\n\n${disclaimer}\n${pickRandom(penutupList)}`,
           actions: poli ? [
             { label: `Draf Daftar ${poli}`, onClick: () => sendMessage(`Daftar ${poli}${hari ? " hari " + hari : ""}`) }
           ] : []
