@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RS DARIKITA — Dari Kita untuk Sesama, Wujudkan Sehat Bersama</title>
+  <style>
+    :root {
+      --primary: #C81E3A;
+      --primary-dark: #9F162D;
+      --primary-soft: #FDF2F4;
+      --ai-accent: #E11D74;
+      --ai-accent-dark: #BE185D;
+      --ai-soft: #FCE7F3;
+      --bg-light: #F4F5F7;
+      --bg-white: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --success-bg: #DCFCE7;
+      --success-text: #166534;
+      --warn-bg: #FEF3C7;
+      --warn-text: #92400E;
+      --danger-bg: #FEE2E2;
+      --danger-text: #991B1B;
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 10px 24px rgba(17, 24, 39, 0.10);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Emergency Bar */
+    .topbar {
+      background-color: var(--primary);
+      color: #fff;
+      font-size: 0.875rem;
+      padding: 0.5rem 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .topbar-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+    }
+
+    .topbar a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      line-height: 1.15;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 0.35rem 0.5rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-ai {
+      background: var(--ai-accent);
+      color: #fff;
+    }
+
+    .btn-ai:hover {
+      background: var(--ai-accent-dark);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #FFFFFF 100%);
+      padding: 2.75rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid #F3CBD3;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: #111827;
+    }
+
+    .hero p.tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row strong {
+      color: #111827;
+      font-size: 0.84rem;
+    }
+
+    .info-row span {
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+
+    section.alt {
+      background-color: var(--bg-light);
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+      max-width: 68ch;
+    }
+
+    .section-head h2 {
+      font-size: 1.6rem;
+      color: #111827;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Poliklinik Grid */
+    .poli-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .poli-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .poli-card:hover {
+      transform: translateY(-2px);
+      border-color: #E7A3AF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .poli-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .poli-card h3 {
+      font-size: 1rem;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .poli-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .poli-card-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Schedule Filter & Table */
+    .filter-bar {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #D1D5DB;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid rgba(200, 30, 58, 0.2);
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: #F9FAFB;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #FAFAFB;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-tersedia {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-terbatas {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .status-penuh {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Info Pelayanan Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .info-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-card ul, .info-card ol {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .info-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .info-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #111827;
+      color: #E5E7EB;
+      padding: 2.5rem 0 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid #374151;
+    }
+
+    .footer-grid h4 {
+      color: #FFFFFF;
+      margin-bottom: 0.65rem;
+      font-size: 1rem;
+    }
+
+    .footer-grid p, .footer-grid li {
+      color: #D1D5DB;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: #9CA3AF;
+    }
+
+    .footer-bottom strong {
+      color: #F9FAFB;
+    }
+
+    /* Floating AI Asisten (KITA) */
+    .ai-fab {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 60;
+      background: var(--ai-accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.2rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px rgba(225, 29, 116, 0.38);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .ai-fab:hover {
+      background: var(--ai-accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .ai-panel {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 5rem;
+      z-index: 60;
+      width: min(390px, calc(100vw - 2rem));
+      height: min(560px, calc(100vh - 6.5rem));
+      background: #fff;
+      border: 1px solid #FBCFE8;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(17, 24, 39, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ai-panel.open {
+      display: flex;
+    }
+
+    .ai-header {
+      background: linear-gradient(135deg, var(--ai-accent) 0%, #BE185D 100%);
+      color: #fff;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-header-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ai-header-title strong {
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .ai-header-title span {
+      font-size: 0.74rem;
+      opacity: 0.92;
+    }
+
+    .ai-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .ai-quick-menu {
+      padding: 0.65rem 0.85rem;
+      background: #FFF5F8;
+      border-bottom: 1px solid #FBCFE8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      background: #fff;
+      color: var(--ai-accent-dark);
+      border: 1px solid #F9A8D4;
+      border-radius: 999px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--ai-soft);
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: #FAFAFC;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--ai-accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-typing {
+      align-self: flex-start;
+      background: var(--ai-soft);
+      color: var(--ai-accent-dark);
+      font-style: italic;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.7rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .ai-form input {
+      flex: 1;
+      padding: 0.58rem 0.75rem;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .ai-form input:focus {
+      outline: 2px solid rgba(225, 29, 116, 0.25);
+      border-color: var(--ai-accent);
+    }
+
+    .ai-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 0.75rem 0.55rem;
+      background: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .poli-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .poli-grid,
+      .info-grid,
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        gap: 0.5rem;
+      }
+      nav a {
+        font-size: 0.82rem;
+        padding: 0.3rem 0.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Emergency Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>IGD 24 Jam &bull; Poliklinik Senin–Sabtu 08:00–16:00 WIB</span>
+      <div class="topbar-contacts">
+        <span>Darurat IGD: <a href="tel:0215550119">(021) 555-0119</a></span>
+        <span>WA Pendaftaran <a href="https://wa.me/6281200001234" target="_blank" rel="noopener">0812-0000-1234</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#beranda" class="brand">
+        <div class="brand-mark">+</div>
+        <div class="brand-text">
+          <h1>RS DARIKITA</h1>
+          <span>Dari Kita untuk Sesama, Wujudkan Sehat Bersama.</span>
+        </div>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="#poliklinik">Poliklinik</a>
+        <a href="#jadwal">Jadwal Dokter</a>
+        <a href="#pelayanan">Info Pelayanan</a>
+        <button type="button" class="btn btn-ai btn-sm" onclick="openAssistant('Halo KITA, saya ingin info pendaftaran dan jadwal poli.')">
+          Tanya KITA
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Portal Informasi &amp; Layanan Pasien</span>
+        <h2>Layanan Kesehatan Terpadu yang Ramah dan Mudah Diakses</h2>
+        <p class="tagline">
+          Dari Kita untuk Sesama, Wujudkan Sehat Bersama. Temukan informasi poliklinik, cek jadwal praktik dokter secara interaktif, dan gunakan <strong>AI Asisten (KITA)</strong> 100% lokal tanpa API key.
+        </p>
+        <div class="hero-actions">
+          <a href="#jadwal" class="btn btn-primary">Cek Jadwal Dokter</a>
+          <a href="#poliklinik" class="btn btn-outline">Lihat 8 Poliklinik</a>
+          <button type="button" class="btn btn-ai" onclick="openAssistant('Halo KITA, bantu saya memilih poli yang sesuai.')">
+            Chat AI Asisten (KITA)
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Informasi alamat dan jam operasional">
+        <h3>Alamat &amp; Jam Operasional</h3>
+        <div class="info-row">
+          <strong>Alamat Rumah Sakit </strong>
+          <span>Jl. Sehat Bersama No. 12, Kota Harapan, Indonesia</span>
+        </div>
+        <div class="info-row">
+          <strong>IGD (Instalasi Gawat Darurat)</strong>
+          <span>Buka 24 Jam setiap hari &bull; Telp: (021) 555-0119</span>
+        </div>
+        <div class="info-row">
+          <strong>Poliklinik Rawat Jalan</strong>
+          <span>Senin–Sabtu, pukul 08:00–16:00 WIB</span>
+        </div>
+        <div class="info-row">
+          <strong>Admin Pendaftaran WA</strong>
+          <span>0812-0000-1234 (Senin–Sabtu, 07:30–16:00 WIB)</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Poliklinik Section -->
+  <section id="poliklinik">
+    <div class="container">
+      <div class="section-head">
+        <h2>Layanan &amp; Poliklinik Utama</h2>
+        <p>Pilih poliklinik di bawah ini untuk memfilter jadwal dokter secara cepat atau langsung bertanya kepada AI Asisten (KITA).</p>
+      </div>
+      <div class="poli-grid" id="poliGrid"></div>
+    </div>
+  </section>
+
+  <!-- Jadwal Dokter Section -->
+  <section id="jadwal" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Jadwal Praktik Dokter Interaktif</h2>
+        <p>Data bersumber dari dataset JSON lokal <strong>Jadwal Dokter</strong> Gunakan filter nama, hari, atau poliklinik.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="field">
+          <label for="searchNama">Cari Nama Dokter / Poli</label>
+          <input type="text" id="searchNama" placeholder="Contoh: dr. Siti, Anak, Jantung..." />
+        </div>
+        <div class="field">
+          <label for="filterPoli">Filter Poliklinik</label>
+          <select id="filterPoli">
+            <option value="">Semua Poli</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterHari">Filter Hari</label>
+          <select id="filterHari">
+            <option value="">Semua Hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnReset">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Tabel jadwal praktik dokter RS DARIKITA">
+          <thead>
+            <tr>
+              <th>Nama Dokter</th>
+              <th>Poliklinik</th>
+              <th>Hari</th>
+              <th>Jam Praktik</th>
+              <th>Kuota</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informasi Pelayanan Section (Terpisah dari JSON Jadwal Dokter) -->
+  <section id="pelayanan">
+    <div class="container">
+      <div class="section-head">
+        <h2>Informasi Pelayanan &amp; Pendaftaran</h2>
+        <p>Informasi umum ini terpisah dari dataset JSON Jadwal Dokter agar fakta jadwal, jam praktik, kuota, dan status tetap akurat dan tidak tercampur.</p>
+      </div>
+
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Alur Pendaftaran Rawat Jalan</h3>
+          <ol>
+            <li>Pilih poliklinik dan cek ketersediaan jadwal dokter pada tabel di atas.</li>
+            <li>Hubungi Admin WA Pendaftaran<strong>0812-0000-1234</strong> atau daftar langsung di loket pendaftaran.</li>
+            <li>Siapkan identitas diri (KTP/KIA) dan kartu asuransi/BPJS bila menggunakan jaminan kesehatan.</li>
+            <li>Datang 30 menit sebelum jam praktik dimulai untuk verifikasi antrean.</li>
+          </ol>
+        </article>
+
+        <article class="info-card">
+          <h3>Asuransi, BPJS &amp; Jam Besuk</h3>
+          <ul>
+            <li><strong>BPJS &amp; Asuransi:</strong> Melayani pasien umum, alur BPJS Kesehatan (dengan surat rujukan faskes pertama kecuali kondisi gawat darurat), serta asuransi swasta rekanan.</li>
+            <li><strong>Jam Besuk Rawat Inap:</strong> Pagi 11:00–13:00 WIB &amp; Sore 17:00–19:00 WIB.</li>
+            <li><strong>Kondisi Darurat:</strong> Segera menuju IGD 24 jam atau hubungi <strong>(021) 555-0119</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Batas Demo &amp; Transparansi AI Asisten (KITA)</h3>
+          <p>
+            AI Asisten (KITA) berjalan <strong>100% lokal/offline</strong> di browser Anda menggunakan pencocokan kata kunci &amp; dataset JSON jadwal di dalam file ini. Tidak ada API key, tidak ada <code>localStorage</code> kunci, dan tidak ada panggilan <code>fetch</code> ke server eksternal. KITA hanya memberikan arahan informasi poli secara hati-hati dan <strong>tidak mendiagnosis penyakit</strong>.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Keamanan Data Dummy</h3>
+          <p>
+            Seluruh nama dokter, jadwal, kuota, alamat, serta nomor telepon/WhatsApp pada halaman ini adalah <strong>data dummy</strong> untuk simulasi pembelajaran Pemograman WEB. Mohon jangan memasukkan data pribadi atau data pasien asli ke dalam kolom chat.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>RS DARIKITA</h4>
+          <p>Dari Kita untuk Sesama, Wujudkan Sehat Bersama.</p>
+          <p>Jl. Sehat Bersama No. 12, Kota Harapan, Indonesia </p>
+        </div>
+        <div>
+          <h4>Kontak Darurat &amp; Jam Layanan</h4>
+          <ul>
+            <li>IGD 24 Jam: <strong>(021) 555-0119</strong></li>
+            <li>WA Pendaftaran: <strong>0812-0000-1234</strong></li>
+            <li>Poliklinik: Senin–Sabtu, 08:00–16:00 WIB</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tautan Cepat</h4>
+          <ul>
+            <li><a href="#poliklinik">Daftar Poliklinik</a></li>
+            <li><a href="#jadwal">Jadwal Praktik Dokter</a></li>
+            <li><a href="#pelayanan">Alur Pendaftaran &amp; BPJS</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 RS DARIKITA &bull; <strong>@Dyta Wulandari_26.0.TM.560</strong></span>
+        <span>Aplikasi Pembelajaran <strong>Pemograman WEB</strong> (Data Dummy, Tanpa API Key)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Asisten (KITA) -->
+  <button type="button" class="ai-fab" id="aiFab" aria-label="Buka AI Asisten KITA">
+    <span>KITA &bull; AI Asisten</span>
+  </button>
+
+  <aside class="ai-panel" id="aiPanel" role="dialog" aria-label="Panel AI Asisten KITA">
+    <div class="ai-header">
+      <div class="ai-header-title">
+        <strong>AI Asisten (KITA)</strong>
+        <span>Mode Simulasi Lokal &bull; Tanpa API Key</span>
+      </div>
+      <button type="button" class="ai-close" id="aiClose" aria-label="Tutup panel">&times;</button>
+    </div>
+
+    <div class="ai-quick-menu">
+      <button type="button" class="chip" onclick="sendQuickPrompt('Jadwal Poli Penyakit Dalam')">Penyakit Dalam</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Jadwal Poli Anak')">Poli Anak</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Info IGD 24 jam')">Info IGD</button>
+      <button type="button" class="chip" onclick="sendQuickPrompt('Chat Admin WA pendaftaran')">Chat Admin WA</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Tanya jadwal dokter, keluhan umum, atau BPJS..." autocomplete="off" />
+      <button type="submit" class="btn btn-ai btn-sm">Kirim</button>
+    </form>
+    <div class="ai-note">KITA memberi arahan informasi poli, bukan diagnosis medis.</div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // 1. DATASET JSON JADWAL DOKTER (100% Data Dummy & Lokal)
+    // =========================================================================
+    const JADWAL_DOKTER = [
+      { nama_dokter: "dr. Ahmad Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Senin", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Rina Wijaya, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "12:30", jam_selesai: "16:00", kuota: 4, status: "Terbatas" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.A", spesialisasi_poli: "Anak", hari: "Selasa", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 15, status: "Tersedia" },
+      { nama_dokter: "dr. Budi Santoso, Sp.A", spesialisasi_poli: "Anak", hari: "Jumat", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 0, status: "Penuh" },
+      { nama_dokter: "dr. Nadia Putri, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Rabu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 8, status: "Tersedia" },
+      { nama_dokter: "dr. Clara Hendrawan, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Sabtu", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 3, status: "Terbatas" },
+      { nama_dokter: "drg. Dimas Saputra", spesialisasi_poli: "Gigi", hari: "Senin", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "drg. Maya Lestari", spesialisasi_poli: "Gigi", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "11:30", kuota: 6, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Gunawan, Sp.JP", spesialisasi_poli: "Jantung", hari: "Selasa", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 5, status: "Terbatas" },
+      { nama_dokter: "dr. Fajar Nugroho, Sp.S", spesialisasi_poli: "Saraf", hari: "Rabu", jam_mulai: "12:30", jam_selesai: "15:30", kuota: 9, status: "Tersedia" },
+      { nama_dokter: "dr. Teguh Kurniawan, Sp.B", spesialisasi_poli: "Bedah", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 7, status: "Tersedia" },
+      { nama_dokter: "dr. Laila Azhar, Sp.THT-KL", spesialisasi_poli: "THT", hari: "Sabtu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 11, status: "Tersedia" }
+    ];
+
+    // Daftar 8 Poliklinik Utama
+    const POLIKLINIK_LIST = [
+      { nama: "Penyakit Dalam", ikon: "PD", deskripsi: "Keluhan lambung, maag, hipertensi, diabetes, dan pemeriksaan organ dalam." },
+      { nama: "Anak", ikon: "AK", deskripsi: "Tumbuh kembang anak, imunisasi, demam, batuk pilek, dan konsultasi gizi." },
+      { nama: "Kandungan", ikon: "OG", deskripsi: "Pemeriksaan kehamilan, USG, kesehatan reproduksi, dan program keluarga." },
+      { nama: "Gigi", ikon: "GG", deskripsi: "Perawatan gigi rutin, pembersihan karang gigi, tambal, dan pencabutan." },
+      { nama: "Jantung", ikon: "JT", deskripsi: "Konsultasi kesehatan jantung, tekanan darah, dan pemeriksaan detak jantung." },
+      { nama: "Saraf", ikon: "SR", deskripsi: "Penanganan sakit kepala berulang, migrain, kesemutan, dan gangguan saraf." },
+      { nama: "Bedah", ikon: "BD", deskripsi: "Evaluasi tindakan bedah umum, perawatan luka, dan konsultasi pra/pasca operasi." },
+      { nama: "THT", ikon: "TH", deskripsi: "Layanan telinga, hidung, tenggorokan, alergi, dan gangguan pendengaran." }
+    ];
+
+    // =========================================================================
+    // 2. INFORMASI PELAYANAN (Terpisah dari JSON Jadwal Dokter)
+    // =========================================================================
+    const INFO_PELAYANAN = {
+      igd: "IGD RS DARIKITA buka 24 jam setiap hari. Untuk kondisi gawat darurat (seperti nyeri dada berat, sesak napas hebat, atau kecelakaan), silakan langsung menuju IGD atau hubungi nomor darurat (dummy): (021) 555-0119.",
+      pendaftaran: "Alur pendaftaran rawat jalan:\n1. Cek jadwal dokter di tabel halaman ini.\n2. Hubungi Admin WA Pendaftaran (dummy) 0812-0000-1234 atau datang ke loket.\n3. Bawa KTP/KIA serta kartu BPJS/Asuransi bila ada.\n4. Hadir 30 menit sebelum jam praktik dimulai.",
+      wa: "Anda dapat menghubungi Admin Pendaftaran WhatsApp (dummy) di nomor 0812-0000-1234 (Senin–Sabtu, 07:30–16:00 WIB) untuk konfirmasi antrean demo.",
+      bpjs: "RS DARIKITA melayani pasien umum, simulasi alur BPJS Kesehatan (dengan surat rujukan faskes pertama kecuali kondisi darurat), dan asuransi rekanan. Untuk verifikasi kepesertaan asli, silakan gunakan kanal resmi rumah sakit.",
+      besuk: "Jam besuk rawat inap berlangsung pukul 11:00–13:00 WIB (pagi) dan 17:00–19:00 WIB (sore). Mohon menjaga ketenangan area perawatan.",
+      demo: "Sebagai informasi, halaman ini adalah demo pembelajaran Pemograman WEB. Semua jadwal dan kontak bersifat dummy, dan KITA berjalan 100% lokal tanpa API key."
+    };
+
+    // =========================================================================
+    // 3. RENDER POLIKLINIK & JADWAL DOKTER
+    // =========================================================================
+    const poliGrid = document.getElementById("poliGrid");
+    const filterPoli = document.getElementById("filterPoli");
+    const filterHari = document.getElementById("filterHari");
+    const searchNama = document.getElementById("searchNama");
+    const scheduleBody = document.getElementById("scheduleBody");
+    const btnReset = document.getElementById("btnReset");
+
+    function initPoliklinik() {
+      poliGrid.innerHTML = POLIKLINIK_LIST.map((p) => `
+        <article class="poli-card">
+          <div>
+            <div class="poli-icon" aria-hidden="true">${p.ikon}</div>
+            <h3>Poli ${p.nama}</h3>
+            <p>${p.deskripsi}</p>
+          </div>
+          <div class="poli-card-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="jumpToSchedule('${p.nama}')">Lihat Jadwal</button>
+            <button type="button" class="btn btn-ai btn-sm" onclick="openAssistant('Tolong infokan jadwal Poli ${p.nama}')">Tanya KITA</button>
+          </div>
+        </article>
+      `).join("");
+
+      filterPoli.innerHTML += POLIKLINIK_LIST
+        .map((p) => `<option value="${p.nama}">Poli ${p.nama}</option>`)
+        .join("");
+    }
+
+    function getStatusClass(status) {
+      const s = status.toLowerCase();
+      if (s === "tersedia") return "status-tersedia";
+      if (s === "terbatas") return "status-terbatas";
+      return "status-penuh";
+    }
+
+    function renderSchedule() {
+      const q = searchNama.value.trim().toLowerCase();
+      const poli = filterPoli.value;
+      const hari = filterHari.value;
+
+      const filtered = JADWAL_DOKTER.filter((item) => {
+        const matchText =
+          !q ||
+          item.nama_dokter.toLowerCase().includes(q) ||
+          item.spesialisasi_poli.toLowerCase().includes(q) ||
+          item.hari.toLowerCase().includes(q);
+        const matchPoli = !poli || item.spesialisasi_poli === poli;
+        const matchHari = !hari || item.hari === hari;
+        return matchText && matchPoli && matchHari;
+      });
+
+      if (filtered.length === 0) {
+        scheduleBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">
+              Jadwal dokter dengan filter tersebut belum tersedia di dataset dummy saat ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      scheduleBody.innerHTML = filtered.map((d) => {
+        const prefill = `Halo KITA, bagaimana informasi jadwal dan kuota untuk ${d.nama_dokter} (Poli ${d.spesialisasi_poli}) hari ${d.hari}?`;
+        return `
+          <tr>
+            <td><strong>${d.nama_dokter}</strong></td>
+            <td>Poli ${d.spesialisasi_poli}</td>
+            <td>${d.hari}</td>
+            <td>${d.jam_mulai}–${d.jam_selesai} WIB</td>
+            <td>${d.kuota} pasien</td>
+            <td><span class="status-pill ${getStatusClass(d.status)}">${d.status}</span></td>
+            <td>
+              <button type="button" class="btn btn-ai btn-sm" onclick="openAssistant('${prefill.replace(/'/g, "\\'")}')">
+                Tanya KITA
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function jumpToSchedule(poliName) {
+      filterPoli.value = poliName;
+      filterHari.value = "";
+      searchNama.value = "";
+      renderSchedule();
+      document.getElementById("jadwal").scrollIntoView({ behavior: "smooth" });
+    }
+
+    searchNama.addEventListener("input", renderSchedule);
+    filterPoli.addEventListener("change", renderSchedule);
+    filterHari.addEventListener("change", renderSchedule);
+    btnReset.addEventListener("click", () => {
+      searchNama.value = "";
+      filterPoli.value = "";
+      filterHari.value = "";
+      renderSchedule();
+    });
+
+    // =========================================================================
+    // 4. AI ASISTEN (KITA) — 100% LOKAL / OFFLINE, ANTI-HALUSINASI
+    // =========================================================================
+    const aiFab = document.getElementById("aiFab");
+    const aiPanel = document.getElementById("aiPanel");
+    const aiClose = document.getElementById("aiClose");
+    const aiMessages = document.getElementById("aiMessages");
+    const aiForm = document.getElementById("aiForm");
+    const aiInput = document.getElementById("aiInput");
+
+    // Riwayat percakapan disimpan di memori sesi saja (tanpa localStorage)
+    const chatHistory = [];
+
+    const GREETINGS = [
+      "Halo! Saya KITA, asisten informasi RS DARIKITA.",
+      "Hai, selamat datang di RS DARIKITA! KITA siap membantu.",
+      "Halo, ada yang bisa KITA bantu terkait jadwal atau layanan hari ini?"
+    ];
+
+    const CLOSINGS = [
+      "Semoga lekas membaik dan sehat selalu ya!",
+      "Kalau ada pertanyaan lain soal jadwal atau pendaftaran, langsung tanya KITA saja.",
+      "Terima kasih sudah menghubungi RS DARIKITA."
+    ];
+
+    // Pencocokan sinonim/keluhan umum -> arahan poli (tanpa mendiagnosis)
+    const SYMPTOM_MAP = [
+      { poli: "Penyakit Dalam", keywords: ["maag", "lambung", "asam lambung", "gerd", "mual", "perut", "diare", "diabetes", "hipertensi", "darah tinggi", "kolesterol"] },
+      { poli: "Anak", keywords: ["anak", "bayi", "balita", "imunisasi", "vaksin anak", "demam anak", "tumbuh kembang"] },
+      { poli: "Kandungan", keywords: ["hamil", "kehamilan", "usg", "kandungan", "obgyn", "haid", "menstruasi", "persalinan"] },
+      { poli: "Gigi", keywords: ["gigi", "gusi", "karang gigi", "cabut gigi", "tambal", "behel", "sakit gigi"] },
+      { poli: "Jantung", keywords: ["jantung", "berdebar", "ekg", "dada berdebar", "kardio"] },
+      { poli: "Saraf", keywords: ["saraf", "syaraf", "migrain", "pusing berat", "kesemutan", "vertigo", "stroke", "kebas"] },
+      { poli: "Bedah", keywords: ["bedah", "operasi", "luka", "benjolan", "jahit"] },
+      { poli: "THT", keywords: ["tht", "telinga", "hidung", "tenggorokan", "pilek lama", "sinus", "amandel", "radang tenggorokan"] }
+    ];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function appendMessage(role, text) {
+      chatHistory.push({ role, text });
+      const el = document.createElement("div");
+      el.className = `msg ${role === "user" ? "msg-user" : "msg-bot"}`;
+      el.textContent = text;
+      aiMessages.appendChild(el);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function formatDoctorList(list) {
+      return list.map((d) =>
+        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
+      ).join("\n");
+    }
+
+    function generateLocalReply(rawText) {
+      const q = rawText.toLowerCase();
+      const greet = pickRandom(GREETINGS);
+      const close = pickRandom(CLOSINGS);
+
+      // Cek pertanyaan tentang IGD / Darurat
+      if (q.includes("igd") || q.includes("darurat") || q.includes("gawat") || q.includes("kecelakaan") || q.includes("sesak")) {
+        return `${greet}\n\n${INFO_PELAYANAN.igd}\n\n${close}`;
+      }
+
+      // Cek Admin WA / Pendaftaran
+      if (q.includes("wa") || q.includes("whatsapp") || q.includes("admin") || q.includes("daftar") || q.includes("pendaftaran")) {
+        return `${greet}\n\n${INFO_PELAYANAN.pendaftaran}\n\n${INFO_PELAYANAN.wa}\n\n${close}`;
+      }
+
+      // Cek BPJS / Asuransi
+      if (q.includes("bpjs") || q.includes("asuransi") || q.includes("rujukan")) {
+        return `${greet}\n\n${INFO_PELAYANAN.bpjs}\n\n${close}`;
+      }
+
+      // Cek Jam Besuk
+      if (q.includes("besuk") || q.includes("jenguk") || q.includes("rawat inap")) {
+        return `${greet}\n\n${INFO_PELAYANAN.besuk}\n\n${close}`;
+      }
+
+      // Cek kecocokan langsung nama dokter dari JSON
+      const matchedDoctor = JADWAL_DOKTER.filter((d) => {
+        const cleanName = d.nama_dokter.toLowerCase().replace(/drg\.|dr\.|,|\./g, "").trim();
+        const tokens = cleanName.split(/\s+/).filter((t) => t.length >= 4);
+        return tokens.some((tok) => q.includes(tok));
+      });
+      if (matchedDoctor.length > 0) {
+        return `${greet}\n\nBerikut data jadwal dokter dari dataset lokal RS DARIKITA:\n\n${formatDoctorList(matchedDoctor)}\n\nUntuk konfirmasi antrean demo, silakan hubungi WA 0812-0000-1234.\n${close}`;
+      }
+
+      // Cek hari yang disebutkan
+      const hariList = ["senin", "selasa", "rabu", "kamis", "jumat", "sabtu"];
+      const matchedDay = hariList.find((h) => q.includes(h));
+
+      // Cek poli langsung
+      const matchedPoliObj = POLIKLINIK_LIST.find((p) => q.includes(p.nama.toLowerCase()));
+      if (matchedPoliObj) {
+        const list = JADWAL_DOKTER.filter((d) =>
+          d.spesialisasi_poli === matchedPoliObj.nama &&
+          (!matchedDay || d.hari.toLowerCase() === matchedDay)
+        );
+        if (list.length > 0) {
+          return `${greet}\n\nBerikut jadwal Poli ${matchedPoliObj.nama} yang tersedia di dataset kami:\n\n${formatDoctorList(list)}\n\n${close}`;
+        }
+        return `${greet}\n\nMaaf, jadwal Poli ${matchedPoliObj.nama}${matchedDay ? " untuk hari " + matchedDay : ""} belum tersedia di dataset dummy saat ini.\n\n${close}`;
+      }
+
+      // Cek sinonim / keluhan umum -> arahan hati-hati tanpa mendiagnosis
+      for (const entry of SYMPTOM_MAP) {
+        if (entry.keywords.some((kw) => q.includes(kw))) {
+          const list = JADWAL_DOKTER.filter((d) => d.spesialisasi_poli === entry.poli);
+          return `${greet}\n\nBerdasarkan keluhan umum yang Anda sampaikan, secara umum Anda dapat mempertimbangkan konsultasi ke **Poli ${entry.poli}**. (Perlu diingat, KITA tidak mendiagnosis penyakit—pemeriksaan langsung oleh dokter tetap diperlukan.)\n\nJadwal Poli ${entry.poli} pada dataset kami:\n${formatDoctorList(list)}\n\n${close}`;
+        }
+      }
+
+      // Cek jika hanya menanyakan hari tertentu
+      if (matchedDay) {
+        const list = JADWAL_DOKTER.filter((d) => d.hari.toLowerCase() === matchedDay);
+        return `${greet}\n\nBerikut jadwal dokter hari ${matchedDay.charAt(0).toUpperCase() + matchedDay.slice(1)} di dataset kami:\n\n${formatDoctorList(list)}\n\n${close}`;
+      }
+
+      // Fallback anti-halusinasi
+      return `${greet}\n\nInformasi tersebut belum tersedia di dataset lokal demo RS DARIKITA. Anda bisa menanyakan:\n• Jadwal poli (Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, THT)\n• Keluhan umum untuk arahan poli awal\n• Info IGD 24 jam, alur pendaftaran, BPJS/asuransi, atau jam besuk\n• Kontak Admin WA: 0812-0000-1234\n\n${close}`;
+    }
+
+    function sendUserMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      appendMessage("user", clean);
+
+      const typing = document.createElement("div");
+      typing.className = "msg-typing";
+      typing.textContent = "KITA sedang memeriksa data lokal...";
+      aiMessages.appendChild(typing);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        const reply = generateLocalReply(clean);
+        appendMessage("bot", reply);
+      }, 420);
+    }
+
+    function openAssistant(prefillText = "") {
+      aiPanel.classList.add("open");
+      if (chatHistory.length === 0) {
+        appendMessage(
+          "bot",
+          "Halo! Saya KITA, AI Asisten lokal RS DARIKITA .\nTanyakan jadwal dokter, arahan poli dari keluhan umum, info IGD 24 jam, atau alur pendaftaran."
+        );
+      }
+      if (prefillText) {
+        aiInput.value = prefillText;
+        aiInput.focus();
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      openAssistant();
+      sendUserMessage(text);
+    }
+
+    aiFab.addEventListener("click", () => {
+      if (aiPanel.classList.contains("open")) {
+        aiPanel.classList.remove("open");
+      } else {
+        openAssistant();
+      }
+    });
+
+    aiClose.addEventListener("click", () => aiPanel.classList.remove("open"));
+
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = aiInput.value;
+      aiInput.value = "";
+      sendUserMessage(val);
+    });
+
+    // Inisialisasi awal
+    initPoliklinik();
+    renderSchedule();
+  </script>
+</body>
+</html>
