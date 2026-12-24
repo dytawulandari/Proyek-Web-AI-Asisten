@@ -1163,7 +1163,7 @@
         if (scroll) {
           document.getElementById("jadwal").scrollIntoView({ behavior: "smooth" });
         }
-        return `UI terfilter (poli="${poli || "Semua"}", hari="${hari || "Semua"}")`;
+        return `UI terfilter (poli="{poli || "Semua"}", hari="{hari || "Semua"}")`;
       },
       resetJadwalUI() {
         resetFilters();
@@ -1178,8 +1178,8 @@
         });
       },
       susunDrafWA({ nama, poli, hari, dokter }) {
-        const pesan = `Halo Admin RS DARIKITA (Demo), saya ${nama} ingin konfirmasi jadwal Poli ${poli}${dokter ? " (" + dokter + ")" : ""} pada hari ${hari}.`;
-        const url = `https://wa.me/628882701192?text=${encodeURIComponent(pesan)}`;
+        const pesan = `Halo Admin RS DARIKITA, saya {nama} ingin konfirmasi jadwal Poli {poli}{dokter ? " (" + dokter + ")" : ""} pada hari {hari}.`;
+        const url = `https://wa.me/628882701192?text={encodeURIComponent(pesan)}`;
         agentState.lastDraftUrl = url;
         return { pesan, url };
       }
@@ -1211,8 +1211,8 @@
       isKitaInitialized = true;
       addMessage(
         "bot",
-        `${pickRandom(sapaanList)}\\n\\nKITA bisa memfilter jadwal di halaman utama, mengecek JSON lokal, dan menyusun draf pendaftaran WA bertahap.`,
-        "Agent siap • Mode lokal"
+        `${pickRandom(sapaanList)} KITA bisa memfilter jadwal di halaman utama, mengecek JSON lokal, dan menyusun draf pendaftaran WA bertahap.`,
+        "Agent siap"
       );
     }
 
@@ -1278,8 +1278,8 @@
 
     function formatJadwalList(items) {
       return items.map(d =>
-        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
-      ).join("\\n");
+        `• {d.nama_dokter} (Poli {d.spesialisasi_poli})  {d.hari}, {d.jam_mulai}–{d.jam_selesai} WIB | Kuota: {d.kuota} | Status: {d.status}`
+      ).;
     }
 
     function detectPoli(q) {
@@ -1310,8 +1310,8 @@
           } else {
             const matches = kitaTools.cariJadwal({ poli: reg.poli });
             return {
-              trace: `cariJadwal(poli="${reg.poli}")`,
-              text: `Poli ${reg.poli} tercatat. Pilih hari yang tersedia:\\n${formatJadwalList(matches)}`
+              trace: `cariJadwal(poli="{reg.poli}")`,
+              text: `Poli {reg.poli} tercatat. Pilih hari yang tersedia:{formatJadwalList(matches)}`
             };
           }
         }
@@ -1325,9 +1325,9 @@
 
           return {
             trace: "susunDrafWA() + filterJadwalUI()",
-            text: `Draf pendaftaran dummy siap:\\n• Nama: ${reg.nama}\\n• Poli: ${reg.poli}\\n• Hari: ${reg.hari}\\n• Pesan: "${draft.pesan}"`,
+            text: `Draf pendaftaran siap:Nama: {reg.nama} Poli: {reg.poli} Hari: {reg.hari} Pesan: "{draft.pesan}"`,
             actions: [
-              { label: "Buka WA Admin (Dummy)", onClick: () => window.open(draft.url, "_blank", "noopener") },
+              { label: "Buka WA Admin", onClick: () => window.open(draft.url, "_blank", "noopener") },
               { label: "Salin Pesan", onClick: () => navigator.clipboard?.writeText(draft.pesan) }
             ]
           };
@@ -1338,10 +1338,10 @@
         return { trace: "info(igd)", text: "🚨 IGD 24 Jam RS DARIKITA: (021) 555-0199. Jika darurat, segera menuju IGD terdekat." };
       }
       if (q.includes("bpjs") || q.includes("asuransi")) {
-        return { trace: "info(bpjs)", text: `Informasi Asuransi & BPJS:\\n- ${infoPelayanan.bpjs.poin.join("\\n- ")}\\n\\n${pickRandom(penutupList)}` };
+        return { trace: "info(bpjs)", text: `Informasi Asuransi & BPJS:\\n- {infoPelayanan.bpjs.poin.join("\\n- ")}{pickRandom(penutupList)}` };
       }
       if (q.includes("besuk") || q.includes("kunjung") || q.includes("jenguk")) {
-        return { trace: "info(besuk)", text: `Jam Besuk:\\n- ${infoPelayanan.besuk.poin.join("\\n- ")}\\n\\n${pickRandom(penutupList)}` };
+        return { trace: "info(besuk)", text: `Jam Besuk:\\n- {infoPelayanan.besuk.poin.join("\\n- ")}{pickRandom(penutupList)}` };
       }
 
       if (q.includes("daftar") || q.includes("booking") || q.includes("wa") || q.includes("whatsapp") || q.includes("admin")) {
@@ -1351,8 +1351,8 @@
         agentState.pendingRegistration = { poli, hari, dokter: "", nama: "" };
 
         if (!poli) return { trace: "startRegistration(step=poli)", text: "Baik, kita siapkan draf pendaftaran dummy. Anda ingin ke Poli apa?" };
-        if (!hari) return { trace: "startRegistration(step=hari)", text: `Poli ${poli} tercatat. Hari apa Anda berencana berkunjung?` };
-        return { trace: "startRegistration(step=nama)", text: `Poli ${poli} hari ${hari} tercatat. Siapa nama lengkap Anda untuk draf WA?` };
+        if (!hari) return { trace: "startRegistration(step=hari)", text: `Poli {poli} tercatat. Hari apa Anda berencana berkunjung?` };
+        return { trace: "startRegistration(step=nama)", text: `Poli {poli} hari {hari} tercatat. Siapa nama lengkap Anda untuk draf WA?` };
       }
 
       if (q.includes("reset") || q.includes("semua jadwal")) {
@@ -1366,10 +1366,10 @@
         const d = matchedDoctor[0];
         const trace = kitaTools.filterJadwalUI(d.spesialisasi_poli, d.hari, "", true);
         return {
-          trace: `cariJadwal(dokter) + ${trace}`,
-          text: `Data JSON dokter:\\n\\n${formatJadwalList(matchedDoctor)}\\n\\n${pickRandom(penutupList)}`,
+          trace: `cariJadwal(dokter) + {trace}`,
+          text: `Data JSON dokter:{formatJadwalList(matchedDoctor)}{pickRandom(penutupList)}`,
           actions: [
-            { label: "Mulai Draf Daftar", onClick: () => sendMessage(`Daftar ${d.spesialisasi_poli} hari ${d.hari}`) }
+            { label: "Mulai Draf Daftar", onClick: () => sendMessage(`Daftar {d.spesialisasi_poli} hari {d.hari}`) }
           ]
         };
       }
@@ -1385,22 +1385,22 @@
 
         if (hasil.length === 0) {
           return {
-            trace: `cariJadwal -> 0 + ${trace}`,
-            text: `Belum ada jadwal ${poli ? "Poli " + poli : ""}${hari ? " hari " + hari : ""} di dataset lokal.\\n\\n${disclaimer}\\n${pickRandom(penutupList)}`
+            trace: `cariJadwal -> 0 + {trace}`,
+            text: `Belum ada jadwal {poli ? "Poli " + poli : ""}{hari ? " hari " + hari : ""} di dataset lokal.{disclaimer}{pickRandom(penutupList)}`
           };
         }
         return {
-          trace: `cariJadwal(${hasil.length}) + ${trace}`,
-          text: `${poli ? `Arahan awal: Poli ${poli}.\\n` : ""}Jadwal lokal (halaman sudah difilter):\\n${formatJadwalList(hasil)}\\n\\n${disclaimer}\\n${pickRandom(penutupList)}`,
+          trace: `cariJadwal({hasil.length}) + {trace}`,
+          text: `{poli ? `Arahan awal: Poli {poli}.: ""}Jadwal lokal (halaman sudah difilter):{formatJadwalList(hasil)}{disclaimer}{pickRandom(penutupList)}`,
           actions: poli ? [
-            { label: `Draf Daftar ${poli}`, onClick: () => sendMessage(`Daftar ${poli}${hari ? " hari " + hari : ""}`) }
+            { label: `Draf Daftar {poli}`, onClick: () => sendMessage(`Daftar {poli}{hari ? " hari " + hari : ""}`) }
           ] : []
         };
       }
 
       return {
         trace: "fallback(no_tool)",
-        text: `Maaf, KITA belum menemukan data spesifik untuk "${rawInput}" di dataset lokal. Coba ketik "jadwal anak", "maag", "daftar gigi", "info igd", atau "reset".`
+        text: `Maaf, KITA belum menemukan data spesifik untuk "{rawInput}" di dataset lokal. Coba ketik "jadwal anak", "maag", "daftar gigi", "info igd", atau "reset".`
       };
     }
 
