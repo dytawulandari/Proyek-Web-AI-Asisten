@@ -1334,36 +1334,475 @@
           "Halo! Saya KITA, AI Asisten lokal RS DARIKITA .\nTanyakan jadwal dokter, arahan poli dari keluhan umum, info IGD 24 jam, atau alur pendaftaran."
         );
       }
-      if (prefillText) {
-        aiInput.value = prefillText;
+<script>
+    // =========================================================================
+    // 1. Dataset JSON Lokal Jadwal Dokter (Dummy - Tanpa API / Tanpa Fetch)
+    // =========================================================================
+    const JADWAL_DOKTER = [
+      { nama_dokter: "dr. Nadia Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Senin", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 20, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Wijaya, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 5, status: "Terbatas" },
+      { nama_dokter: "dr. Larasati Putri, Sp.A", spesialisasi_poli: "Anak", hari: "Selasa", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 18, status: "Tersedia" },
+      { nama_dokter: "dr. Bima Santoso, Sp.A", spesialisasi_poli: "Anak", hari: "Kamis", jam_mulai: "12:00", jam_selesai: "16:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Citra Ayu, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Senin", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 4, status: "Terbatas" },
+      { nama_dokter: "dr. Ratna Dewi, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Jumat", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 15, status: "Tersedia" },
+      { nama_dokter: "drg. Fajar Nugroho", spesialisasi_poli: "Gigi", hari: "Selasa", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "drg. Maya Safitri", spesialisasi_poli: "Gigi", hari: "Sabtu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 0, status: "Penuh" },
+      { nama_dokter: "dr. Arif Rahman, Sp.JP", spesialisasi_poli: "Jantung", hari: "Rabu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "dr. Sinta Kartika, Sp.S", spesialisasi_poli: "Saraf", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 6, status: "Terbatas" },
+      { nama_dokter: "dr. Reza Mahendra, Sp.B", spesialisasi_poli: "Bedah", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 14, status: "Tersedia" },
+      { nama_dokter: "dr. Dinda Puspita, Sp.THT-KL", spesialisasi_poli: "THT", hari: "Sabtu", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 12, status: "Tersedia" }
+    ];
+
+    const POLIKLINIK = [
+      { nama: "Penyakit Dalam", ikon: "🩺", desc: "Layanan kesehatan dewasa seperti lambung, maag, diabetes, hipertensi, dan evaluasi umum." },
+      { nama: "Anak", ikon: "🧸", desc: "Pemeriksaan tumbuh kembang, imunisasi, demam, batuk pilek, dan kesehatan anak." },
+      { nama: "Kandungan", ikon: "🤰", desc: "Konsultasi kehamilan, USG, kesehatan reproduksi wanita, dan program kehamilan." },
+      { nama: "Gigi", ikon: "🦷", desc: "Perawatan gigi rutin, pembersihan karang gigi, tambal, dan keluhan gigi ngilu." },
+      { nama: "Jantung", ikon: "❤️", desc: "Pemeriksaan kesehatan jantung, tekanan darah, dan konsultasi kardiovaskular." },
+      { nama: "Saraf", ikon: "🧠", desc: "Konsultasi sakit kepala berat, migrain, kesemutan, dan gangguan sistem saraf." },
+      { nama: "Bedah", ikon: "🩹", desc: "Evaluasi tindakan bedah minor, perawatan luka, dan konsultasi benjolan." },
+      { nama: "THT", ikon: "👂", desc: "Penanganan keluhan telinga, hidung tersumbat, sinus, dan nyeri tenggorokan." }
+    ];
+
+    const INFO_PELAYANAN = {
+      igd: "IGD RS DARIKITA buka 24 jam penuh. Nomor darurat dummy: (021) 555-0199. Bila ada kondisi gawat darurat (sesak berat, nyeri dada hebat, perdarahan, atau penurunan kesadaran), segera menuju IGD terdekat.",
+      pendaftaran: "Alur pendaftaran: (1) Siapkan KTP/identitas, (2) Pilih poli & cek jadwal dokter, (3) Daftar melalui loket atau WhatsApp Admin dummy di 0812-0000-0199, (4) Ambil nomor antrean.",
+      bpjs: "Untuk informasi asuransi/BPJS: RS DARIKITA (simulasi demo) menerima pasien umum dan rujukan BPJS Kesehatan. Untuk poli rawat jalan, siapkan kartu aktif dan surat rujukan dari FKTP.",
+      besuk: "Jam besuk pasien rawat inap adalah Pagi/Siang pukul 11:00–13:00 WIB dan Sore pukul 17:00–19:00 WIB (maksimal 2 pengunjung bergantian).",
+      wa: "Anda dapat menghubungi Admin WhatsApp (dummy) di nomor 0812-0000-0199 pada jam operasional poliklinik Senin–Sabtu 08:00–16:00 WIB.",
+      demo: "Situs ini adalah aplikasi pembelajaran Pemograman WEB dengan data dummy 100% lokal tanpa API key, tanpa localStorage kunci, dan tanpa panggilan fetch eksternal."
+    };
+
+    const SYMPTOM_MAP = [
+      { poli: "Penyakit Dalam", keywords: ["maag", "lambung", "asam lambung", "gerd", "mual", "perut", "diare", "diabetes", "gula darah", "hipertensi", "tensi", "kolesterol", "penyakit dalam"] },
+      { poli: "Anak", keywords: ["anak", "balita", "bayi", "imunisasi", "vaksin anak", "tumbuh kembang", "demam anak", "batuk anak", "pilek anak", "pediatri"] },
+      { poli: "Kandungan", keywords: ["kandungan", "hamil", "kehamilan", "usg", "haid", "menstruasi", "melahirkan", "obgyn", "kb"] },
+      { poli: "Gigi", keywords: ["gigi", "ngilu", "sakit gigi", "karang gigi", "cabut gigi", "tambal", "gusi", "behel"] },
+      { poli: "Jantung", keywords: ["jantung", "nyeri dada", "berdebar", "sesak napas", "kardio"] },
+      { poli: "Saraf", keywords: ["saraf", "syaraf", "migrain", "vertigo", "pusing", "kesemutan", "kebas", "kejang", "stroke", "sakit kepala"] },
+      { poli: "Bedah", keywords: ["bedah", "operasi", "luka", "benjolan", "jahit", "usus buntu", "hernia"] },
+      { poli: "THT", keywords: ["tht", "telinga", "hidung", "tenggorokan", "sinus", "amandel", "radang tenggorokan", "bindeng", "berdenging"] }
+    ];
+
+    const DAYS = ["senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "minggu"];
+    const GREETINGS = ["Halo! ", "Hai, saya siap membantu. ", "Selamat datang di RS DARIKITA. "];
+    const CLOSINGS = [
+      "\n\nJika ingin saya bantu filter jadwal di layar atau buat draf pendaftaran, tinggal bilang ya.",
+      "\n\nSemoga membantu! Ada hal lain yang ingin dicek?",
+      "\n\nCatatan: Saya adalah Agent AI lokal untuk navigasi & jadwal, bukan pengganti diagnosis dokter."
+    ];
+
+    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const capitalize = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+
+    // =========================================================================
+    // 2. Render Poliklinik & Filter Jadwal Dokter
+    // =========================================================================
+    const poliGrid = document.getElementById("poliGrid");
+    const poliFilter = document.getElementById("poliFilter");
+    const dayFilter = document.getElementById("dayFilter");
+    const searchInput = document.getElementById("searchInput");
+    const scheduleGrid = document.getElementById("scheduleGrid");
+    const scheduleMeta = document.getElementById("scheduleMeta");
+
+    function initPoli() {
+      poliGrid.innerHTML = POLIKLINIK.map(p => `
+        <article class="poli-card">
+          <div class="poli-icon" aria-hidden="true">${p.ikon}</div>
+          <h3>Poli ${p.nama}</h3>
+          <p>${p.desc}</p>
+          <div class="poli-card-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="filterByPoli('${p.nama}')">Lihat Jadwal</button>
+            <button type="button" class="btn btn-ai btn-sm" onclick="openAssistant('Info jadwal Poli ${p.nama}')">Tanya KITA</button>
+          </div>
+        </article>
+      `).join("");
+
+      POLIKLINIK.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.nama;
+        opt.textContent = `Poli ${p.nama}`;
+        poliFilter.appendChild(opt);
+      });
+    }
+
+    function filterByPoli(namaPoli, hari = "", scroll = true) {
+      poliFilter.value = namaPoli || "";
+      dayFilter.value = hari ? capitalize(hari) : "";
+      searchInput.value = "";
+      renderSchedule();
+      if (scroll) {
+        document.getElementById("jadwal").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function getStatusClass(status) {
+      const s = status.toLowerCase();
+      if (s === "tersedia") return "status-tersedia";
+      if (s === "terbatas") return "status-terbatas";
+      return "status-penuh";
+    }
+
+    function renderSchedule() {
+      const q = searchInput.value.trim().toLowerCase();
+      const poli = poliFilter.value;
+      const day = dayFilter.value;
+
+      const filtered = JADWAL_DOKTER.filter(d => {
+        const matchPoli = !poli || d.spesialisasi_poli === poli;
+        const matchDay = !day || d.hari === day;
+        const matchQ = !q ||
+          d.nama_dokter.toLowerCase().includes(q) ||
+          d.spesialisasi_poli.toLowerCase().includes(q) ||
+          d.hari.toLowerCase().includes(q) ||
+          d.status.toLowerCase().includes(q);
+        return matchPoli && matchDay && matchQ;
+      });
+
+      scheduleMeta.textContent = `Menampilkan ${filtered.length} dari ${JADWAL_DOKTER.length} jadwal dokter (data JSON lokal).`;
+
+      if (filtered.length === 0) {
+        scheduleGrid.innerHTML = `<div class="empty-state">Belum ada jadwal dokter yang cocok dengan filter tersebut. Coba ubah kata kunci atau klik <strong>Reset</strong>.</div>`;
+        return;
+      }
+
+      scheduleGrid.innerHTML = filtered.map(d => `
+        <article class="doc-card">
+          <div class="doc-top">
+            <div>
+              <div class="doc-name">${d.nama_dokter}</div>
+              <div class="doc-poli">Poli ${d.spesialisasi_poli}</div>
+            </div>
+            <span class="status-badge ${getStatusClass(d.status)}">${d.status}</span>
+          </div>
+          <div class="doc-details">
+            <span>Hari: <strong>${d.hari}</strong></span>
+            <span>Jam: <strong>${d.jam_mulai}–${d.jam_selesai} WIB</strong></span>
+            <span>Kuota: <strong>${d.kuota}</strong></span>
+          </div>
+          <div class="doc-actions">
+            <button type="button" class="btn btn-ai btn-sm" onclick="openAssistant('Saya mau daftar ${d.nama_dokter} hari ${d.hari}')">Daftar via KITA</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderSchedule);
+    poliFilter.addEventListener("change", renderSchedule);
+    dayFilter.addEventListener("change", renderSchedule);
+    document.getElementById("resetFilter").addEventListener("click", () => {
+      searchInput.value = "";
+      poliFilter.value = "";
+      dayFilter.value = "";
+      renderSchedule();
+    });
+
+    // =========================================================================
+    // 3. Arsitektur Agent AI (KITA) — Memori Sesi, Intent Planner & Tools
+    // =========================================================================
+    const aiPanel = document.getElementById("aiPanel");
+    const aiFab = document.getElementById("aiFab");
+    const aiClose = document.getElementById("aiClose");
+    const aiMessages = document.getElementById("aiMessages");
+    const aiForm = document.getElementById("aiForm");
+    const aiInput = document.getElementById("aiInput");
+
+    // Memori Agent (100% di RAM sesi, tanpa localStorage)
+    const agentMemory = {
+      history: [],
+      pendingBooking: null // Menyimpan state alur pendaftaran multi-turn
+    };
+
+    // Definisi Tool yang bisa dieksekusi oleh Agent
+    const agentTools = {
+      cariJadwal({ poli, hari, dokter }) {
+        return JADWAL_DOKTER.filter(d => {
+          const okPoli = !poli || d.spesialisasi_poli === poli;
+          const okHari = !hari || d.hari.toLowerCase() === hari.toLowerCase();
+          const okDokter = !dokter || d.nama_dokter === dokter.nama_dokter;
+          return okPoli && okHari && okDokter;
+        });
+      },
+      sinkronFilterHalaman({ poli, hari }) {
+        filterByPoli(poli || "", hari || "", true);
+        return `Filter halaman otomatis disetel ke Poli: ${poli || "Semua"}, Hari: ${hari ? capitalize(hari) : "Semua"}.`;
+      },
+      ambilInfoPelayanan(topik) {
+        return INFO_PELAYANAN[topik] || null;
+      },
+      buatDrafWA({ nama, poli, hari, dokter }) {
+        const pesan = `Halo Admin RS DARIKITA (Demo), saya ${nama} ingin mendaftar Poli ${poli}${dokter ? " (" + dokter + ")" : ""} untuk hari ${capitalize(hari)}.`;
+        return {
+          teks: pesan,
+          url: `https://wa.me/6281200000199?text=${encodeURIComponent(pesan)}`
+        };
+      }
+    };
+
+    function formatScheduleList(items) {
+      return items.map(d =>
+        `• ${d.nama_dokter} (Poli ${d.spesialisasi_poli})\n  ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB | Kuota: ${d.kuota} | Status: ${d.status}`
+      ).join("\n");
+    }
+
+    // Planner: mengekstrak intent & entitas dari kalimat pengguna
+    function planAgentAction(rawText) {
+      const q = rawText.toLowerCase();
+
+      // Cek apakah sedang dalam alur pendaftaran multi-turn
+      if (agentMemory.pendingBooking) {
+        if (q.includes("batal") || q.includes("gak jadi") || q.includes("cancel")) {
+          return { intent: "cancel_booking" };
+        }
+        return { intent: "continue_booking", rawText };
+      }
+
+      const matchedDoctor = JADWAL_DOKTER.find(d => {
+        const cleanName = d.nama_dokter.toLowerCase();
+        const parts = cleanName.replace(/dr\.|drg\.|,.*$/g, "").trim().split(/\s+/);
+        return q.includes(cleanName) || parts.some(p => p.length >= 4 && q.includes(p));
+      });
+
+      const matchedDay = DAYS.find(day => q.includes(day));
+      const matchedSymptom = SYMPTOM_MAP.find(item => item.keywords.some(k => q.includes(k)));
+      const poli = matchedDoctor ? matchedDoctor.spesialisasi_poli : (matchedSymptom ? matchedSymptom.poli : null);
+
+      // Intent pendaftaran (memicu tool multi-turn)
+      if (q.includes("daftar") || q.includes("booking") || q.includes("reservasi") || q.includes("buat janji")) {
+        return { intent: "start_booking", poli, hari: matchedDay, dokter: matchedDoctor };
+      }
+
+      // Intent info pelayanan
+      if (q.includes("igd") || q.includes("darurat") || q.includes("ambulans")) return { intent: "info", topik: "igd" };
+      if (q.includes("bpjs") || q.includes("asuransi") || q.includes("rujukan")) return { intent: "info", topik: "bpjs" };
+      if (q.includes("besuk") || q.includes("jenguk") || q.includes("rawat inap")) return { intent: "info", topik: "besuk" };
+      if (q.includes("wa") || q.includes("whatsapp") || q.includes("admin") || q.includes("kontak")) return { intent: "info", topik: "wa" };
+      if (q.includes("demo") || q.includes("api") || q.includes("keamanan") || q.includes("dummy")) return { intent: "info", topik: "demo" };
+
+      // Intent reset filter halaman
+      if (q.includes("reset") || q.includes("semua jadwal") || q.includes("tampilkan semua")) {
+        return { intent: "reset_page" };
+      }
+
+      // Intent cari jadwal / dokter / keluhan
+      if (matchedDoctor || matchedSymptom || matchedDay) {
+        return { intent: "search_schedule", poli, hari: matchedDay, dokter: matchedDoctor, isSymptom: Boolean(matchedSymptom && !matchedDoctor) };
+      }
+
+      return { intent: "fallback", rawText };
+    }
+
+    // Executor: menjalankan tool sesuai rencana & menyusun respons
+    function executeAgent(rawText) {
+      const plan = planAgentAction(rawText);
+      const greet = pickRandom(GREETINGS);
+      const close = pickRandom(CLOSINGS);
+
+      // 1. Batal booking
+      if (plan.intent === "cancel_booking") {
+        agentMemory.pendingBooking = null;
+        return {
+          trace: "Tool: resetStatePendaftaran()",
+          reply: "Baik, proses draf pendaftaran saya batalkan. Ada hal lain yang ingin Anda tanyakan?"
+        };
+      }
+
+      // 2. Lanjutan booking multi-turn
+      if (plan.intent === "continue_booking") {
+        const b = agentMemory.pendingBooking;
+        const q = rawText.toLowerCase();
+
+        if (!b.poli) {
+          const sym = SYMPTOM_MAP.find(item => item.keywords.some(k => q.includes(k)));
+          if (sym) {
+            b.poli = sym.poli;
+            const list = agentTools.cariJadwal({ poli: b.poli });
+            return {
+              trace: `Tool: cariJadwal(poli="${b.poli}")`,
+              reply: `Poli ${b.poli} tercatat. Berikut jadwal yang tersedia:\n${formatScheduleList(list)}\n\nSilakan sebutkan **hari** yang diinginkan (mis. Senin, Rabu, Jumat).`
+            };
+          }
+          return {
+            trace: "Menunggu parameter: poli",
+            reply: "Mohon sebutkan nama poli yang dituju (contoh: Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, atau THT). Ketik 'batal' untuk keluar."
+          };
+        }
+
+        if (!b.hari) {
+          const d = DAYS.find(day => q.includes(day));
+          if (d) {
+            const list = agentTools.cariJadwal({ poli: b.poli, hari: d });
+            if (list.length === 0) {
+              return {
+                trace: `Tool: cariJadwal(poli="${b.poli}", hari="${d}") -> 0 hasil`,
+                reply: `Maaf, Poli ${b.poli} belum memiliki jadwal pada hari ${capitalize(d)} di data JSON kami. Silakan pilih hari lain atau ketik 'batal'.`
+              };
+            }
+            b.hari = d;
+            b.dokter = list[0].nama_dokter;
+            return {
+              trace: `Tool: cekKuota("${b.dokter}")`,
+              reply: `Jadwal ditemukan: **${b.dokter}** (${capitalize(d)}, ${list[0].jam_mulai}–${list[0].jam_selesai} WIB, Kuota: ${list[0].kuota}, Status: ${list[0].status}).\n\nTerakhir, siapa **nama lengkap** Anda untuk draf pesan WhatsApp dummy?`
+            };
+          }
+          return {
+            trace: "Menunggu parameter: hari",
+            reply: `Silakan sebutkan **hari** praktik untuk Poli ${b.poli} (misalnya: Senin, Selasa, Rabu, dll.).`
+          };
+        }
+
+        if (!b.nama) {
+          b.nama = rawText.trim();
+          const draft = agentTools.buatDrafWA(b);
+          agentTools.sinkronFilterHalaman({ poli: b.poli, hari: b.hari });
+          agentMemory.pendingBooking = null;
+          return {
+            trace: "Tool: buatDrafWA() & sinkronFilterHalaman()",
+            reply: `Draf pendaftaran (simulasi demo) siap!\n\nNama: ${b.nama}\nPoli: ${b.poli}\nDokter: ${b.dokter || "-"}\nHari: ${capitalize(b.hari)}\n\nPesan siap kirim ke WA Admin dummy:\n"${draft.teks}"\n\nHalaman utama juga sudah saya filter ke jadwal tersebut.${close}`
+          };
+        }
+      }
+
+      // 3. Mulai alur booking baru
+      if (plan.intent === "start_booking") {
+        agentMemory.pendingBooking = {
+          poli: plan.poli || null,
+          hari: plan.hari || null,
+          dokter: plan.dokter ? plan.dokter.nama_dokter : null,
+          nama: null
+        };
+        const b = agentMemory.pendingBooking;
+        if (!b.poli) {
+          return {
+            trace: "Memulai mode Agent: Pendaftaran (langkah 1/3)",
+            reply: `${greet}Saya bantu buatkan draf pendaftaran dummy secara bertahap.\n\nPertama, Anda ingin mendaftar ke **Poli** apa? (Atau sebutkan keluhan ringan Anda)`
+          };
+        }
+        if (!b.hari) {
+          return {
+            trace: `Mode Agent: Pendaftaran Poli ${b.poli} (langkah 2/3)`,
+            reply: `${greet}Baik, kita siapkan draf untuk **Poli ${b.poli}**.\n\nHari apa Anda berencana berkunjung?`
+          };
+        }
+        return {
+          trace: `Mode Agent: Pendaftaran ${b.poli} - ${capitalize(b.hari)} (langkah 3/3)`,
+          reply: `${greet}Saya sudah mencatat **Poli ${b.poli}** hari **${capitalize(b.hari)}**${b.dokter ? " (" + b.dokter + ")" : ""}.\n\nSiapa **nama lengkap** Anda untuk saya buatkan draf pesan ke WhatsApp Admin dummy?`
+        };
+      }
+
+      // 4. Info Pelayanan
+      if (plan.intent === "info") {
+        return {
+          trace: `Tool: ambilInfoPelayanan("${plan.topik}")`,
+          reply: `${greet}${agentTools.ambilInfoPelayanan(plan.topik)}${close}`
+        };
+      }
+
+      // 5. Reset Filter Halaman
+      if (plan.intent === "reset_page") {
+        agentTools.sinkronFilterHalaman({ poli: "", hari: "" });
+        return {
+          trace: "Tool: sinkronFilterHalaman(reset)",
+          reply: `${greet}Semua filter jadwal dokter di halaman utama sudah saya reset sehingga seluruh data JSON ditampilkan kembali.${close}`
+        };
+      }
+
+      // 6. Cari Jadwal + Otomatis Filter Halaman
+      if (plan.intent === "search_schedule") {
+        const list = agentTools.cariJadwal({ poli: plan.poli, hari: plan.hari, dokter: plan.dokter });
+        if (plan.poli || plan.hari) {
+          agentTools.sinkronFilterHalaman({ poli: plan.poli, hari: plan.hari });
+        }
+        if (list.length === 0) {
+          return {
+            trace: `Tool: cariJadwal(poli="${plan.poli || ""}", hari="${plan.hari || ""}") -> 0 hasil`,
+            reply: `${greet}Maaf, jadwal${plan.poli ? " Poli " + plan.poli : ""}${plan.hari ? " pada hari " + capitalize(plan.hari) : ""} belum tersedia di dataset JSON kami saat ini.${close}`
+          };
+        }
+        const intro = plan.isSymptom
+          ? `Untuk keluhan tersebut, umumnya Anda bisa mempertimbangkan konsultasi ke **Poli ${plan.poli}** (arahan awal, bukan diagnosis medis).\n\nJadwal yang tercatat (halaman utama sudah saya filter otomatis):\n`
+          : `Berikut data jadwal yang tercatat (halaman utama juga sudah saya filter otomatis):\n`;
+        return {
+          trace: `Tool: cariJadwal() & sinkronFilterHalaman() -> ${list.length} hasil`,
+          reply: `${greet}${intro}${formatScheduleList(list)}${close}`
+        };
+      }
+
+      // 7. Fallback anti-halusinasi
+      return {
+        trace: "Tidak ada tool yang cocok (fallback)",
+        reply: `${greet}Maaf, saya belum menemukan data untuk "${rawText}" di dataset lokal RS DARIKITA. Anda bisa meminta saya:\n• "Tampilkan jadwal Poli Anak"\n• "Saya mau daftar Poli Gigi hari Selasa"\n• "Info IGD / BPJS / jam besuk"\n• "Reset semua jadwal"${close}`
+      };
+    }
+
+    function addMessage(text, sender, traceText = "") {
+      agentMemory.history.push({ sender, text });
+      const div = document.createElement("div");
+      div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+      if (traceText && sender === "bot") {
+        const trace = document.createElement("div");
+        trace.style.fontSize = "0.72rem";
+        trace.style.color = "#BE185D";
+        trace.style.fontWeight = "600";
+        trace.style.marginBottom = "4px";
+        trace.textContent = `⚡ ${traceText}`;
+        div.appendChild(trace);
+      }
+      const body = document.createElement("div");
+      body.textContent = text;
+      div.appendChild(body);
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function openAssistant(prefill) {
+      aiPanel.classList.add("open");
+      if (agentMemory.history.length === 0) {
+        addMessage(
+          "Halo! Saya KITA, Agent AI lokal RS DARIKITA. Saya tidak hanya menjawab pertanyaan, tapi juga bisa memfilter jadwal dokter di halaman utama dan memandu draf pendaftaran dummy secara bertahap.",
+          "bot",
+          "Agent siap • Mode 100% offline"
+        );
+      }
+      if (prefill) {
+        aiInput.value = prefill;
         aiInput.focus();
       }
     }
 
-    function sendQuickPrompt(text) {
-      openAssistant();
-      sendUserMessage(text);
+    aiFab.addEventListener("click", () => openAssistant(""));
+    aiClose.addEventListener("click", () => aiPanel.classList.remove("open"));
+
+    function sendQuickMessage(text) {
+      openAssistant("");
+      processUserMessage(text);
     }
 
-    aiFab.addEventListener("click", () => {
-      if (aiPanel.classList.contains("open")) {
-        aiPanel.classList.remove("open");
-      } else {
-        openAssistant();
-      }
-    });
+    function processUserMessage(text) {
+      addMessage(text, "user");
+      const typing = document.createElement("div");
+      typing.className = "msg msg-bot msg-typing";
+      typing.textContent = "Agent KITA sedang merencanakan & memanggil tool lokal...";
+      aiMessages.appendChild(typing);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
 
-    aiClose.addEventListener("click", () => aiPanel.classList.remove("open"));
+      setTimeout(() => {
+        typing.remove();
+        const result = executeAgent(text);
+        addMessage(result.reply, "bot", result.trace);
+      }, 450);
+    }
 
     aiForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = aiInput.value;
+      const text = aiInput.value.trim();
+      if (!text) return;
       aiInput.value = "";
-      sendUserMessage(val);
+      processUserMessage(text);
     });
 
-    // Inisialisasi awal
-    initPoliklinik();
+    // Init
+    initPoli();
     renderSchedule();
   </script>
 </body>
