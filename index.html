@@ -822,7 +822,7 @@
           <strong>Senin–Sabtu, 08:00–16:00 WIB</strong>
         </div>
       </div>
-      <a class="topbar-wa" href="https://wa.me/628882701192?text=Halo%20Admin%20RS%20DARIKITA%2C%20saya%20ingin%20tanya%20pendaftaran%20rawat%20jalan%20(demo)." target="_blank" rel="noopener noreferrer">
+      <a class="topbar-wa" href="https://wa.me/628882701192?text=Halo%20Admin%20RS%20DARIKITA%2C%20saya%20ingin%20tanya%20pendaftaran%20rawat%20jalan%20." target="_blank" rel="noopener noreferrer">
         WA Pendaftaran: 0888-2701-192
       </a>
     </div>
@@ -1028,7 +1028,7 @@
         judul: "Asuransi & BPJS Kesehatan",
         tipe: "ul",
         isi: [
-          "Melayani pasien umum, asuransi swasta rekanan (simulasi), dan peserta BPJS Kesehatan.",
+          "Melayani pasien umum, asuransi swasta rekanan, dan peserta BPJS Kesehatan.",
           "Pasien BPJS rawat jalan membawa surat rujukan aktif dari FKTP/Puskesmas sesuai ketentuan.",
           "Untuk kondisi gawat darurat, pasien dapat langsung menuju IGD 24 Jam (021) 555-0199.",
           "Verifikasi kelayakan dan klaim dilakukan di loket administrasi saat hari kunjungan."
@@ -1306,7 +1306,7 @@
 
     function susunDrafWA({ nama, poli, hari, dokter }) {
       const pesan = [
-        "Halo Admin RS DARIKITA (Simulasi Demo),",
+        "Halo Admin RS DARIKITA,",
         "Saya ingin mengajukan draf pendaftaran rawat jalan:",
         `- Nama Pasien (Dummy): ${nama}`,
         `- Poliklinik: Poli ${poli}`,
@@ -1321,13 +1321,13 @@
 
     function mulaiDaftarPrefilled(poli = "", hari = "", dokter = "") {
       agentState.pendingRegistration = { poli, hari, nama: "", dokter };
-      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan (simulasi).\n";
+      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan.\n";
       if (!poli) {
-        promptText += "Langkah 1/3: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
+        promptText += "Langkah 1: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
       } else if (!hari) {
-        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2/3: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
       } else {
-        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3/3: Silakan ketik nama panggilan/nama dummy pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3: Silakan ketik nama panggilan/nama pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
       }
       appendMessage({
         role: "bot",
@@ -1353,7 +1353,7 @@
           appendMessage({
             role: "bot",
             trace: "Prioritas 1: pendingRegistration dibatalkan",
-            text: "Baik, proses draf pendaftaran telah dibatalkan. Ada jadwal dokter atau informasi layanan lain yang ingin Anda cek?"
+            text: "Baik, proses pendaftaran telah dibatalkan. Ada jadwal dokter atau informasi layanan lain yang ingin Anda cek?"
           });
           return;
         }
@@ -1392,7 +1392,7 @@
           appendMessage({
             role: "bot",
             trace: "Prioritas 1: hari tersimpan -> minta nama",
-            text: `Baik, jadwal pilihan: Poli ${st.poli} hari ${h}.\nTerakhir, silakan ketik nama pasien (gunakan nama dummy untuk simulasi).`
+            text: `Baik, jadwal pilihan: Poli ${st.poli} hari ${h}.\nTerakhir, silakan ketik nama pasien.`
           });
           return;
         }
@@ -1411,9 +1411,9 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 1: susunDrafWA() + filterJadwalUI()",
-          text: `Draf pendaftaran Anda siap dikirim ke Admin (Dummy).\n\n${pesan}\n\nCatatan: Ini hanya simulasi menggunakan data dummy dan tidak menyimpan data pribadi.`,
+          text: `Draf pendaftaran Anda siap dikirim ke Admin.\n\n${pesan}\n\nCatatan: Ini hanya simulasi menggunakan data dummy dan tidak menyimpan data pribadi.`,
           actions: [
-            { label: "Buka WA Admin (Dummy)", href: url, variant: "wa" },
+            { label: "Buka WA Admin", href: url, variant: "wa" },
             {
               label: "Salin Pesan",
               onClick: () => {
@@ -1437,7 +1437,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info IGD / darurat",
-          text: "Untuk kondisi gawat darurat, segera menuju IGD 24 Jam RS DARIKITA atau hubungi:\n• Telepon IGD (Dummy): (021) 555-0199\n• Jam Operasional IGD: 24 Jam setiap hari\n\nJika keluhan terasa mengancam jiwa, mohon segera cari pertolongan medis darurat terdekat."
+          text: "Untuk kondisi gawat darurat, segera menuju IGD 24 Jam RS DARIKITA atau hubungi:\n• Telepon IGD: (021) 555-0199\n• Jam Operasional IGD: 24 Jam setiap hari\n\nJika keluhan terasa mengancam jiwa, mohon segera cari pertolongan medis darurat terdekat."
         });
         return;
       }
@@ -1447,7 +1447,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info alur pendaftaran -> buka #informasi",
-          text: `Saya sudah membuka panel Informasi Pelayanan & Alur Pendaftaran di halaman utama.\n\nRingkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran dummy, silakan ketik 'daftar'.`
+          text: `Saya sudah membuka panel Informasi Pelayanan & Alur Pendaftaran di halaman utama.\n\nRingkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran, silakan ketik 'daftar'.`
         });
         return;
       }
@@ -1477,7 +1477,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: resetJadwalUI()",
-          text: "Filter jadwal dokter sudah saya reset sehingga seluruh 10 jadwal dummy kembali tampil di panel Jadwal Dokter."
+          text: "Filter jadwal dokter sudah saya reset sehingga seluruh 10 jadwal kembali tampil di panel Jadwal Dokter."
         });
         return;
       }
@@ -1515,7 +1515,7 @@
           appendMessage({
             role: "bot",
             trace: `Prioritas 3: sinonim keluhan/poli (${poliTerdeteksi}${hariTerdeteksi ? ", " + hariTerdeteksi : ""}) -> cariJadwal + filterJadwalUI`,
-            text: `Halo, terima kasih sudah berbagi informasi. Untuk kebutuhan tersebut, Anda dapat mempertimbangkan konsultasi ke Poli ${poliTerdeteksi}.\n\nBerikut jadwal yang tersedia di data lokal:\n${formatDaftarJadwal(hasil)}\n\nCatatan non-diagnosis: KITA bukan tenaga medis dan tidak memberikan diagnosis. Silakan periksa langsung dengan dokter.\nJika cocok, Anda bisa klik tombol di bawah untuk membuat draf pendaftaran.`,
+            text: `Halo, terima kasih sudah berbagi informasi. Untuk kebutuhan tersebut, Anda dapat mempertimbangkan konsultasi ke Poli ${poliTerdeteksi}.\n\nBerikut jadwal yang tersedia di data kami:\n${formatDaftarJadwal(hasil)}\n\nCatatan non-diagnosis: KITA bukan tenaga medis dan tidak memberikan diagnosis. Silakan periksa langsung dengan dokter.\nJika cocok, Anda bisa klik tombol di bawah untuk membuat draf pendaftaran.`,
             actions: [{
               label: "Draf Daftar",
               onClick: () => mulaiDaftarPrefilled(hasil[0].spesialisasi_poli, hasil[0].hari, hasil[0].nama_dokter)
@@ -1526,7 +1526,7 @@
           appendMessage({
             role: "bot",
             trace: `Prioritas 3: Poli ${poliTerdeteksi} (hari ${hariTerdeteksi} tidak tersedia)`,
-            text: `Saat ini tidak ada jadwal Poli ${poliTerdeteksi} di hari ${hariTerdeteksi} pada data dummy kami.${semuaPoli.length > 0 ? `\n\nJadwal Poli ${poliTerdeteksi} yang tersedia:\n${formatDaftarJadwal(semuaPoli)}` : "\n\nBelum ada jadwal yang tercatat untuk poli tersebut pada data lokal."}\n\nCatatan non-diagnosis: Informasi ini bersifat administratif untuk membantu pencarian jadwal.`,
+            text: `Saat ini tidak ada jadwal Poli ${poliTerdeteksi} di hari ${hariTerdeteksi} pada data kami.${semuaPoli.length > 0 ? `\n\nJadwal Poli ${poliTerdeteksi} yang tersedia:\n${formatDaftarJadwal(semuaPoli)}` : "\n\nBelum ada jadwal yang tercatat untuk poli tersebut."}\n\nCatatan non-diagnosis: Informasi ini bersifat administratif untuk membantu pencarian jadwal.`,
             actions: semuaPoli.length > 0 ? [{
               label: "Draf Daftar",
               onClick: () => mulaiDaftarPrefilled(semuaPoli[0].spesialisasi_poli, semuaPoli[0].hari, semuaPoli[0].nama_dokter)
@@ -1545,7 +1545,7 @@
       appendMessage({
         role: "bot",
         trace: "Prioritas 5: fallback jujur",
-        text: "Maaf, saya belum menemukan rujukan yang tepat untuk pertanyaan tersebut di data lokal RS DARIKITA.\n\nHal yang bisa saya bantu saat ini:\n• Cari jadwal poli (contoh: 'Poli Kandungan', 'Penyakit Dalam')\n• Cari berdasarkan keluhan umum (contoh: 'sakit gigi', 'vertigo')\n• Info alur pendaftaran, BPJS/asuransi, jam besuk, atau IGD\n• Menyusun draf pendaftaran dummy (ketik 'daftar')"
+        text: "Maaf, saya belum menemukan rujukan yang tepat untuk pertanyaan tersebut di data RS DARIKITA.\n\nHal yang bisa saya bantu saat ini:\n• Cari jadwal poli (contoh: 'Poli Kandungan', 'Penyakit Dalam')\n• Cari berdasarkan keluhan umum (contoh: 'sakit gigi', 'vertigo')\n• Info alur pendaftaran, BPJS/asuransi, jam besuk, atau IGD\n• Menyusun draf pendaftaran (ketik 'daftar')"
       });
     }
 
