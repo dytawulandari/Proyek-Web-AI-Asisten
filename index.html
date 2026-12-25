@@ -1338,10 +1338,10 @@
       const pesan = [
         "Halo Admin RS DARIKITA,",
         "Saya ingin mengajukan draf pendaftaran rawat jalan:",
-        `- Nama Pasien : ${nama}`,
+        `- Nama Pasien: ${nama}`,
         `- Poliklinik: Poli ${poli}`,
         `- Hari Pilihan: ${hari}`,
-        dokter ? `- Dokter Pilihan: ${dokter}` : "- Dokter Pilihan: Menyesuaikan jadwal tersedia",
+        `- Dokter Pilihan: ${dokter || "Menyesuaikan jadwal tersedia"}`,
         "",
         "Mohon informasi nomor antrean dan konfirmasi selanjutnya. Terima kasih."
       ].join("\n");
@@ -1349,15 +1349,26 @@
       return { pesan, url };
     }
 
+    function formatOpsiDokter(poli, hari) {
+      const opsi = daftarDokterUnik({ poli, hari });
+      if (opsi.length === 0) {
+        return "Belum ada dokter pada kombinasi poli dan hari tersebut. Ketik 'bebas' untuk menyesuaikan jadwal atau ketik nama hari lain (Senin–Sabtu).";
+      }
+      const lines = opsi.map((o, i) => `${i + 1}. ${o.nama_dokter} — ${o.jadwal.join(", ")}`);
+      return `Pilih dokter yang diinginkan (ketik nomor atau nama, atau 'bebas'):\n${lines.join("\n")}`;
+    }
+
     function mulaiDaftarPrefilled(poli = "", hari = "", dokter = "") {
-      agentState.pendingRegistration = { poli, hari, nama: "", dokter };
+      agentState.pendingRegistration = { poli, hari, dokter, nama: "" };
       let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan.\n";
       if (!poli) {
-        promptText += "Langkah 1: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
+        promptText += "Langkah 1: Poliklinik mana yang ingin dituju? (Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, THT)\nKetik 'batal' untuk membatalkan.";
       } else if (!hari) {
-        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik: Poli ${poli}.\nLangkah 2: Hari apa Anda ingin berkunjung? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
+      } else if (!dokter) {
+        promptText += `Poliklinik: Poli ${poli} • Hari: ${hari}.\nLangkah 3: ${formatOpsiDokter(poli, hari)}\nKetik 'batal' untuk membatalkan.`;
       } else {
-        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3: Silakan ketik nama panggilan/nama pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik: Poli ${poli} • Hari: ${hari} • Dokter: ${dokter}.\nLangkah 4: Silakan ketik nama pasien.\nKetik 'batal' untuk membatalkan.`;
       }
       appendMessage({
         role: "bot",
