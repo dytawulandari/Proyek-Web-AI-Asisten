@@ -850,7 +850,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge">Agent AI Lokal • Tanpa API Key • Data Dummy</div>
+          <div class="hero-badge">Agent AI Lokal</div>
           <h1 class="hero-title">Layanan Kesehatan Hangat di <span>RS DARIKITA</span></h1>
           <p class="hero-tagline">Dari Kita untuk Sesama, Wujudkan Sehat Bersama.</p>
           <div class="hero-actions">
@@ -870,12 +870,12 @@
             <strong>Senin–Sabtu, 08:00–16:00 WIB</strong>
           </div>
           <div class="info-row">
-            <span>WA Pendaftaran (Dummy)</span>
+            <span>WA Pendaftaran</span>
             <strong>0888-2701-192</strong>
           </div>
           <div class="info-row">
-            <span>Alamat (Dummy)</span>
-            <strong>Jl. Sehat Bersama No. 12, Kota Demo</strong>
+            <span>Alamat</span>
+            <strong>Jl. Sehat Bersama No. 12, Kota Harapan</strong>
           </div>
         </aside>
       </div>
@@ -899,7 +899,7 @@
           <div class="panel-header">
             <div>
               <h2>Jadwal Praktik Dokter Interaktif</h2>
-              <p>Data jadwal dummy lokal. Gunakan pencarian atau filter poli dan hari untuk menemukan dokter.</p>
+              <p>Data jadwal dokter. Gunakan pencarian atau filter poli dan hari untuk menemukan dokter.</p>
             </div>
             <button class="btn-close-panel" type="button" id="closeJadwal">Tutup</button>
           </div>
@@ -961,7 +961,7 @@
     <div class="ai-header">
       <div class="ai-title">
         <strong>KITA • Asisten RS DARIKITA</strong>
-        <span>Agent AI Lokal • Non-Diagnosis • Data Dummy</span>
+        <span>by Dyta Wulandari - 26.0.TM.560</span>
       </div>
       <div class="ai-header-actions">
         <button class="ai-hbtn" type="button" id="btnToggleTrace">Trace</button>
@@ -1038,7 +1038,7 @@
         tipe: "ol",
         isi: [
           "Pilih poliklinik dan cek jadwal praktik dokter pada panel Jadwal Dokter atau melalui Agent KITA.",
-          "Siapkan draf pesan pendaftaran dummy untuk dikirimkan ke WhatsApp Admin (0888-2701-192).",
+          "Siapkan draf pesan pendaftaran untuk dikirimkan ke WhatsApp Admin (0888-2701-192).",
           "Datang ke loket pendaftaran RS DARIKITA minimal 30 menit sebelum jam praktik dimulai.",
           "Bawa identitas diri (KTP/SIM) serta kartu jaminan kesehatan/BPJS jika menggunakan penjaminan.",
           "Lakukan konfirmasi nomor antrean di loket, lalu tunggu panggilan di ruang tunggu poliklinik."
@@ -1048,7 +1048,7 @@
         judul: "Asuransi & BPJS Kesehatan",
         tipe: "ul",
         isi: [
-          "Melayani pasien umum, asuransi swasta rekanan (simulasi), dan peserta BPJS Kesehatan.",
+          "Melayani pasien umum, asuransi swasta rekanan, dan peserta BPJS Kesehatan.",
           "Pasien BPJS rawat jalan membawa surat rujukan aktif dari FKTP/Puskesmas sesuai ketentuan.",
           "Untuk kondisi gawat darurat, pasien dapat langsung menuju IGD 24 Jam (021) 555-0199.",
           "Verifikasi kelayakan dan klaim dilakukan di loket administrasi saat hari kunjungan."
@@ -1326,9 +1326,9 @@
 
     function susunDrafWA({ nama, poli, hari, dokter }) {
       const pesan = [
-        "Halo Admin RS DARIKITA (Simulasi Demo),",
+        "Halo Admin RS DARIKITA,",
         "Saya ingin mengajukan draf pendaftaran rawat jalan:",
-        `- Nama Pasien (Dummy): ${nama}`,
+        `- Nama Pasien: ${nama}`,
         `- Poliklinik: Poli ${poli}`,
         `- Hari Pilihan: ${hari}`,
         dokter ? `- Dokter Pilihan: ${dokter}` : "- Dokter Pilihan: Menyesuaikan jadwal tersedia",
@@ -1341,13 +1341,13 @@
 
     function mulaiDaftarPrefilled(poli = "", hari = "", dokter = "") {
       agentState.pendingRegistration = { poli, hari, nama: "", dokter };
-      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan (simulasi).\n";
+      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan.\n";
       if (!poli) {
-        promptText += "Langkah 1/3: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
+        promptText += "Langkah 1: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
       } else if (!hari) {
-        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2/3: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
       } else {
-        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3/3: Silakan ketik nama panggilan/nama dummy pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3: Silakan ketik nama panggilan/nama dummy pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
       }
       appendMessage({
         role: "bot",
@@ -1431,9 +1431,9 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 1: susunDrafWA() + filterJadwalUI()",
-          text: `Draf pendaftaran Anda siap dikirim ke Admin (Dummy).\n\n${pesan}\n\nCatatan: Ini hanya simulasi menggunakan data dummy dan tidak menyimpan data pribadi.`,
+          text: `Draf pendaftaran Anda siap dikirim ke Admin.\n\n${pesan}\n\nCatatan: Ini hanya simulasi menggunakan data dummy dan tidak menyimpan data pribadi.`,
           actions: [
-            { label: "Buka WA Admin (Dummy)", href: url, variant: "wa" },
+            { label: "Buka WA Admin", href: url, variant: "wa" },
             {
               label: "Salin Pesan",
               onClick: () => {
@@ -1466,7 +1466,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info alur pendaftaran -> buka #informasi",
-          text: `Saya sudah membuka panel Informasi Pelayanan & Alur Pendaftaran di halaman utama.\n\nRingkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran dummy, silakan ketik 'daftar'.`
+          text: `Ringkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran dummy, silakan ketik 'daftar'.`
         });
         return;
       }
@@ -1475,7 +1475,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info BPJS/asuransi -> buka #informasi",
-          text: `Panel Informasi Pelayanan sudah saya buka.\n\nAsuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
+          text: `Asuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
@@ -1484,7 +1484,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info jam besuk -> buka #informasi",
-          text: `Panel Informasi Pelayanan sudah saya buka.\n\nJam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
+          text: `Jam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
