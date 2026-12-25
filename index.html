@@ -1001,15 +1001,45 @@
 
     const jadwalDokter = [
       { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Senin", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
-      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 3, status: "Terbatas" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Selasa", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 15, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Jumat", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 5, status: "Terbatas" },
+
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "13:00", jam_selesai: "15:00", kuota: 3, status: "Terbatas" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "13:00", jam_selesai: "15:00", kuota: 3, status: "Terbatas" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "15:00", kuota: 5, status: "Terbatas" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Sabtu", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 14, status: "Tersedia" },
+
       { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Selasa", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Rabu", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Kamis", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 6, status: "Terbatas" },
+
       { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 0, status: "Penuh" },
+      { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Senin", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 15, status: "Tersedia" },
+
       { nama_dokter: "dr. Maya Puspita, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Senin", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 8, status: "Tersedia" },
+      { nama_dokter: "dr. Maya Puspita, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Rabu", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 1, status: "Terbatas" },
+
       { nama_dokter: "dr. Rina Marlina, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Kamis", jam_mulai: "11:00", jam_selesai: "15:00", kuota: 2, status: "Terbatas" },
+      { nama_dokter: "dr. Rina Marlina, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Sabtu", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 16, status: "Tersedia" },
+
       { nama_dokter: "drg. Bima Santoso", spesialisasi_poli: "Gigi", hari: "Selasa", jam_mulai: "09:00", jam_selesai: "14:00", kuota: 9, status: "Tersedia" },
-      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Rabu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 4, status: "Terbatas" },
+      { nama_dokter: "drg. Bima Santoso", spesialisasi_poli: "Gigi", hari: "Rabu", jam_mulai: "09:00", jam_selesai: "14:00", kuota: 9, status: "Tersedia" },
+      { nama_dokter: "drg. Bima Santoso", spesialisasi_poli: "Gigi", hari: "Kamis", jam_mulai: "09:00", jam_selesai: "14:00", kuota: 9, status: "Tersedia" },
+      { nama_dokter: "drg. Bima Santoso", spesialisasi_poli: "Gigi", hari: "Jumat", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 13, status: "Tersedia" },
+
+      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Senin", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 4, status: "Terbatas" },
+      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Selasa", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 5, status: "Terbatas" },
+      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Rabu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 6, status: "Terbatas" },
+      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 5, status: "Terbatas" },
+      { nama_dokter: "dr. Arif Wibowo, Sp.JP", spesialisasi_poli: "Jantung", hari: "Jumat", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 11, status: "Tersedia" },
+
       { nama_dokter: "dr. Laila Nuraini, Sp.N", spesialisasi_poli: "Saraf", hari: "Kamis", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 7, status: "Tersedia" },
-      { nama_dokter: "dr. Yoga Aditya, Sp.THT-KL", spesialisasi_poli: "THT", hari: "Sabtu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 11, status: "Tersedia" }
+      { nama_dokter: "dr. Laila Nuraini, Sp.N", spesialisasi_poli: "Saraf", hari: "Sabtu", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 17, status: "Tersedia" },
+
+      { nama_dokter: "dr. Yoga Aditya, Sp.THT-KL", spesialisasi_poli: "THT", hari: "Sabtu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 18, status: "Tersedia" },
+      { nama_dokter: "dr. Yoga Aditya, Sp.THT-KL", spesialisasi_poli: "THT", hari: "Selasa", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 19, status: "Tersedia" }
     ];
 
     const infoPelayanan = {
@@ -1308,7 +1338,7 @@
       const pesan = [
         "Halo Admin RS DARIKITA,",
         "Saya ingin mengajukan draf pendaftaran rawat jalan:",
-        `- Nama Pasien (Dummy): ${nama}`,
+        `- Nama Pasien : ${nama}`,
         `- Poliklinik: Poli ${poli}`,
         `- Hari Pilihan: ${hari}`,
         dokter ? `- Dokter Pilihan: ${dokter}` : "- Dokter Pilihan: Menyesuaikan jadwal tersedia",
@@ -1446,7 +1476,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info alur pendaftaran -> buka #informasi",
-          text: `Saya sudah membuka panel Informasi Pelayanan & Alur Pendaftaran di halaman utama.\n\nRingkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran, silakan ketik 'daftar'.`
+          text: `Ringkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran, silakan ketik 'daftar'.`
         });
         return;
       }
@@ -1455,7 +1485,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info BPJS/asuransi -> buka #informasi",
-          text: `Panel Informasi Pelayanan sudah saya buka.\n\nAsuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
+          text: `Asuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
@@ -1464,7 +1494,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info jam besuk -> buka #informasi",
-          text: `Panel Informasi Pelayanan sudah saya buka.\n\nJam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
+          text: `Jam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
