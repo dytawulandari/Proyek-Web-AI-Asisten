@@ -961,7 +961,7 @@
     <div class="ai-header">
       <div class="ai-title">
         <strong>KITA • Asisten RS DARIKITA</strong>
-        <span>Agent AI Lokal</span>
+        <span>Agent AI Lokal • Non-Diagnosis • Data Dummy</span>
       </div>
       <div class="ai-header-actions">
         <button class="ai-hbtn" type="button" id="btnToggleTrace">Trace</button>
@@ -1001,13 +1001,23 @@
 
     const jadwalDokter = [
       { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Senin", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
-      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 5, status: "Terbatas" },
-      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 3, status: "Terbatas" },
-      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Sabtu", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 14, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Selasa", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Terbatas" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Jumat", jam_mulai: "08:00", jam_selesai: "11:00", kuota: 5, status: "Tersedia" },
+      { nama_dokter: "dr. Hendra Pratama, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Sabtu", jam_mulai: "08:00", jam_selesai: "12:00", kuota: 12, status: "Tersedia" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Rabu", jam_mulai: "13:00", jam_selesai: "17:00", kuota: 8, status: "Tersedia" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Kamis", jam_mulai: "13:00", jam_selesai: "17:00", kuota: 14, status: "Tersedia" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "17:00", kuota: 14, status: "Tersedia" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Sabtu", jam_mulai:"13:00", jam_selesai: "15:00", kuota: 3, status: "Terbatas" },
+      { nama_dokter: "dr. Siti Rahmawati, Sp.PD", spesialisasi_poli: "Penyakit Dalam", hari: "Senin", jam_mulai: "13:00", jam_selesai: "17:00", kuota: 14, status: "Tersedia" },
       { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Selasa", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 10, status: "Tersedia" },
-      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Kamis", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 6, status: "Terbatas" },
+      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Rabu", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 6, status: "Terbatas" },
+      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Kamis", jam_mulai: "08:30", jam_selesai: "12:30", kuota: 10, status: "Tersedia" },
+      { nama_dokter: "dr. Nadia Kusuma, Sp.A", spesialisasi_poli: "Anak", hari: "Sabtu", jam_mulai: "08:30", jam_selesai: "11:00", kuota: 6, status: "Tersedia" },
       { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Jumat", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 0, status: "Penuh" },
       { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Senin", jam_mulai: "10:00", jam_selesai: "14:00", kuota: 15, status: "Tersedia" },
+      { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Selasa", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 6, status: "Tersedia" },
+      { nama_dokter: "dr. Dimas Saputra, Sp.A", spesialisasi_poli: "Anak", hari: "Kamis", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 4, status: "Terbatas" },
       { nama_dokter: "dr. Maya Puspita, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Senin", jam_mulai: "09:00", jam_selesai: "13:00", kuota: 8, status: "Tersedia" },
       { nama_dokter: "dr. Maya Puspita, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Rabu", jam_mulai: "13:00", jam_selesai: "16:00", kuota: 1, status: "Terbatas" },
       { nama_dokter: "dr. Rina Marlina, Sp.OG", spesialisasi_poli: "Kandungan", hari: "Kamis", jam_mulai: "11:00", jam_selesai: "15:00", kuota: 2, status: "Terbatas" },
@@ -1209,7 +1219,7 @@
         `;
         card.querySelector("button").addEventListener("click", () => {
           bukaPanelKITA();
-          mulaiDaftarPrefilled(d.spesialisasi_poli, d.hari, "");
+          mulaiDaftarPrefilled(d.spesialisasi_poli, d.hari, d.nama_dokter);
         });
         el.jadwalGrid.appendChild(card);
       });
@@ -1299,55 +1309,6 @@
       return "";
     }
 
-    function daftarDokterUnik({ poli = "", hari = "" } = {}) {
-      const list = cariJadwal({ poli, hari });
-      const map = new Map();
-      list.forEach((d) => {
-        if (!map.has(d.nama_dokter)) {
-          map.set(d.nama_dokter, {
-            nama_dokter: d.nama_dokter,
-            spesialisasi_poli: d.spesialisasi_poli,
-            jadwal: []
-          });
-        }
-        map.get(d.nama_dokter).jadwal.push(`${d.hari} ${d.jam_mulai}–${d.jam_selesai} (kuota ${d.kuota}, ${d.status})`);
-      });
-      return Array.from(map.values());
-    }
-
-    function cocokkanDokterPilihan(text, { poli = "", hari = "" } = {}) {
-      const low = text.toLowerCase().trim();
-      const kandidat = daftarDokterUnik({ poli, hari });
-      if (!kandidat.length) return null;
-
-      if (low === "bebas" || low === "siapa saja" || low === "bebas pilih" || low === "menyesuaikan") {
-        return "Menyesuaikan jadwal tersedia";
-      }
-
-      const numMatch = low.match(/^\d+$/);
-      if (numMatch) {
-        const idx = Number(numMatch[0]) - 1;
-        if (idx >= 0 && idx < kandidat.length) {
-          return kandidat[idx].nama_dokter;
-        }
-      }
-
-      const tokens = low
-        .replace(/[^a-z0-9\s.]/g, " ")
-        .split(/\s+/)
-        .filter((t) => t.length >= 3 && !["dr.", "drg.", "sp.", "dokter", "poli"].includes(t));
-
-      if (tokens.length > 0) {
-        const found = kandidat.find((k) => {
-          const namaLow = k.nama_dokter.toLowerCase();
-          return tokens.some((t) => namaLow.includes(t));
-        });
-        if (found) return found.nama_dokter;
-      }
-
-      return null;
-    }
-
     function cariDokterByNama(text) {
       const low = text.toLowerCase().trim();
       if (low.length < 3) return [];
@@ -1365,12 +1326,12 @@
 
     function susunDrafWA({ nama, poli, hari, dokter }) {
       const pesan = [
-        "Halo Admin RS DARIKITA,",
+        "Halo Admin RS DARIKITA (Simulasi Demo),",
         "Saya ingin mengajukan draf pendaftaran rawat jalan:",
-        `- Nama Pasien: ${nama}`,
+        `- Nama Pasien (Dummy): ${nama}`,
         `- Poliklinik: Poli ${poli}`,
         `- Hari Pilihan: ${hari}`,
-        `- Dokter Pilihan: ${dokter || "Menyesuaikan jadwal tersedia"}`,
+        dokter ? `- Dokter Pilihan: ${dokter}` : "- Dokter Pilihan: Menyesuaikan jadwal tersedia",
         "",
         "Mohon informasi nomor antrean dan konfirmasi selanjutnya. Terima kasih."
       ].join("\n");
@@ -1378,26 +1339,15 @@
       return { pesan, url };
     }
 
-    function formatOpsiDokter(poli, hari) {
-      const opsi = daftarDokterUnik({ poli, hari });
-      if (opsi.length === 0) {
-        return "Belum ada dokter pada kombinasi poli dan hari tersebut. Ketik 'bebas' untuk menyesuaikan jadwal atau ketik nama hari lain (Senin–Sabtu).";
-      }
-      const lines = opsi.map((o, i) => `${i + 1}. ${o.nama_dokter} — ${o.jadwal.join(", ")}`);
-      return `Pilih dokter yang diinginkan (ketik nomor atau nama, atau 'bebas'):\n${lines.join("\n")}`;
-    }
-
     function mulaiDaftarPrefilled(poli = "", hari = "", dokter = "") {
-      agentState.pendingRegistration = { poli, hari, dokter, nama: "" };
-      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan.\n";
+      agentState.pendingRegistration = { poli, hari, nama: "", dokter };
+      let promptText = "Baik, mari kita susun draf pendaftaran rawat jalan (simulasi).\n";
       if (!poli) {
-        promptText += "Langkah 1/4: Poliklinik mana yang ingin dituju? (Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, THT)\nKetik 'batal' untuk membatalkan.";
+        promptText += "Langkah 1/3: Anda ingin mendaftar ke poliklinik apa? (contoh: Penyakit Dalam, Anak, Kandungan)\nKetik 'batal' kapan saja untuk membatalkan.";
       } else if (!hari) {
-        promptText += `Poliklinik: Poli ${poli}.\nLangkah 2/4: Hari apa Anda ingin berkunjung? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
-      } else if (!dokter) {
-        promptText += `Poliklinik: Poli ${poli} • Hari: ${hari}.\nLangkah 3/4: ${formatOpsiDokter(poli, hari)}\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik terpilih: Poli ${poli}.\nLangkah 2/3: Anda memilih hari kunjungan apa? (Senin–Sabtu)\nKetik 'batal' untuk membatalkan.`;
       } else {
-        promptText += `Poliklinik: Poli ${poli} • Hari: ${hari} • Dokter: ${dokter}.\nLangkah 4/4: Silakan ketik nama pasien.\nKetik 'batal' untuk membatalkan.`;
+        promptText += `Poliklinik: Poli ${poli}\nHari: ${hari}${dokter ? `\nDokter: ${dokter}` : ""}\nLangkah 3/3: Silakan ketik nama panggilan/nama dummy pasien untuk draf WhatsApp.\nKetik 'batal' untuk membatalkan.`;
       }
       appendMessage({
         role: "bot",
@@ -1423,7 +1373,7 @@
           appendMessage({
             role: "bot",
             trace: "Prioritas 1: pendingRegistration dibatalkan",
-            text: "Baik, draf pendaftaran telah dibatalkan. Ada jadwal atau informasi lain yang ingin Anda cek?"
+            text: "Baik, proses draf pendaftaran telah dibatalkan. Ada jadwal dokter atau informasi layanan lain yang ingin Anda cek?"
           });
           return;
         }
@@ -1435,7 +1385,7 @@
             appendMessage({
               role: "bot",
               trace: "Prioritas 1: validasi poli",
-              text: "Silakan pilih poliklinik: Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, atau THT. Ketik 'batal' untuk membatalkan."
+              text: "Mohon sebutkan salah satu poliklinik yang tersedia: Penyakit Dalam, Anak, Kandungan, Gigi, Jantung, Saraf, Bedah, atau THT.\nAtau ketik 'batal' untuk membatalkan."
             });
             return;
           }
@@ -1443,7 +1393,7 @@
           appendMessage({
             role: "bot",
             trace: "Prioritas 1: poli tersimpan -> minta hari",
-            text: `Poli ${p} tercatat.\nLangkah 2/4: Hari apa Anda berencana berkunjung? (Senin–Sabtu)`
+            text: `Terima kasih! Poli ${p} sudah dicatat.\nSekarang, hari apa Anda berencana berkunjung? (Senin–Sabtu)`
           });
           return;
         }
@@ -1454,62 +1404,34 @@
             appendMessage({
               role: "bot",
               trace: "Prioritas 1: validasi hari",
-              text: "Silakan pilih hari kunjungan antara Senin, Selasa, Rabu, Kamis, Jumat, atau Sabtu. Ketik 'batal' untuk membatalkan."
+              text: "Mohon pilih hari kunjungan antara Senin, Selasa, Rabu, Kamis, Jumat, atau Sabtu.\nAtau ketik 'batal' untuk membatalkan."
             });
             return;
           }
           st.hari = h;
           appendMessage({
             role: "bot",
-            trace: "Prioritas 1: hari tersimpan -> pilih dokter",
-            text: `Hari ${h} tercatat.\nLangkah 3/4: ${formatOpsiDokter(st.poli, st.hari)}`
-          });
-          return;
-        }
-
-        if (!st.dokter) {
-          const dokterDipilih = cocokkanDokterPilihan(text, { poli: st.poli, hari: st.hari });
-          if (!dokterDipilih) {
-            const hariBaru = deteksiHari(text);
-            if (hariBaru && hariBaru !== st.hari) {
-              st.hari = hariBaru;
-              appendMessage({
-                role: "bot",
-                trace: "Prioritas 1: ganti hari -> tampilkan opsi dokter",
-                text: `Hari diganti ke ${hariBaru}.\nLangkah 3/4: ${formatOpsiDokter(st.poli, st.hari)}`
-              });
-              return;
-            }
-            appendMessage({
-              role: "bot",
-              trace: "Prioritas 1: validasi pilihan dokter",
-              text: `Pilihan dokter belum cocok.\n${formatOpsiDokter(st.poli, st.hari)}`
-            });
-            return;
-          }
-          st.dokter = dokterDipilih;
-          appendMessage({
-            role: "bot",
-            trace: "Prioritas 1: dokter tersimpan -> minta nama",
-            text: `Dokter pilihan: ${st.dokter}.\nLangkah 4/4: Silakan ketik nama pasien.`
+            trace: "Prioritas 1: hari tersimpan -> minta nama",
+            text: `Baik, jadwal pilihan: Poli ${st.poli} hari ${h}.\nTerakhir, silakan ketik nama pasien (gunakan nama dummy untuk simulasi).`
           });
           return;
         }
 
         st.nama = text;
-        filterJadwalUI({ poli: st.poli, hari: st.hari, keyword: "" }, true);
+        const hasilFilter = filterJadwalUI({ poli: st.poli, hari: st.hari, keyword: "" }, true);
+        const dokterDipilih = st.dokter || (hasilFilter[0] ? hasilFilter[0].nama_dokter : "");
         const { pesan, url } = susunDrafWA({
           nama: st.nama,
           poli: st.poli,
           hari: st.hari,
-          dokter: st.dokter
+          dokter: dokterDipilih
         });
         agentState.pendingRegistration = null;
 
         appendMessage({
           role: "bot",
           trace: "Prioritas 1: susunDrafWA() + filterJadwalUI()",
-          text: `Draf pendaftaran siap dikirim ke Admin.\n\n${pesan}`,
+          text: `Draf pendaftaran Anda siap dikirim ke Admin (Dummy).\n\n${pesan}\n\nCatatan: Ini hanya simulasi menggunakan data dummy dan tidak menyimpan data pribadi.`,
           actions: [
             { label: "Buka WA Admin (Dummy)", href: url, variant: "wa" },
             {
@@ -1519,10 +1441,10 @@
                   navigator.clipboard.writeText(pesan).then(() => {
                     appendMessage({ role: "bot", trace: "clipboard", text: "Draf pesan berhasil disalin ke papan klip." });
                   }).catch(() => {
-                    appendMessage({ role: "bot", trace: "clipboard", text: "Gagal menyalin otomatis. Silakan salin teks draf secara manual." });
+                    appendMessage({ role: "bot", trace: "clipboard", text: "Gagal menyalin otomatis. Anda dapat menyalin teks draf di atas secara manual." });
                   });
                 } else {
-                  appendMessage({ role: "bot", trace: "clipboard", text: "Fitur salin otomatis tidak didukung di peramban ini." });
+                  appendMessage({ role: "bot", trace: "clipboard", text: "Fitur salin otomatis tidak didukung di peramban ini. Silakan salin manual teks draf di atas." });
                 }
               }
             }
@@ -1535,34 +1457,34 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: info IGD / darurat",
-          text: "Untuk kondisi gawat darurat, segera menuju IGD 24 Jam RS DARIKITA atau hubungi:\n• Telepon IGD: (021) 555-0199\n• Jam Operasional IGD: 24 Jam setiap hari"
+          text: "Untuk kondisi gawat darurat, segera menuju IGD 24 Jam RS DARIKITA atau hubungi:\n• Telepon IGD (Dummy): (021) 555-0199\n• Jam Operasional IGD: 24 Jam setiap hari\n\nJika keluhan terasa mengancam jiwa, mohon segera cari pertolongan medis darurat terdekat."
         });
         return;
       }
 
-      if (low.includes("alur") || low.includes("cara daftar") || low.includes("prosedur") || low.includes("pendaftaran pasien")) {
+      if (low.includes("alur") || low.includes("cara daftar") || low.includes("prosedur") || low.includes("pendaftaran pasien")) {;
         appendMessage({
           role: "bot",
-          trace: "Prioritas 2: info alur pendaftaran",
-          text: `Ringkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKetik 'daftar' untuk menyusun draf pendaftaran.`
+          trace: "Prioritas 2: info alur pendaftaran -> buka #informasi",
+          text: `Saya sudah membuka panel Informasi Pelayanan & Alur Pendaftaran di halaman utama.\n\nRingkasan Alur Rawat Jalan:\n${infoPelayanan.alurPendaftaran.isi.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nKalau ingin saya bantu menyusun draf pendaftaran dummy, silakan ketik 'daftar'.`
         });
         return;
       }
 
-      if (low.includes("bpjs") || low.includes("asuransi") || low.includes("rujukan") || low.includes("jaminan")) {
+      if (low.includes("bpjs") || low.includes("asuransi") || low.includes("rujukan") || low.includes("jaminan")) {;
         appendMessage({
           role: "bot",
-          trace: "Prioritas 2: info BPJS/asuransi",
-          text: `Asuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
+          trace: "Prioritas 2: info BPJS/asuransi -> buka #informasi",
+          text: `Panel Informasi Pelayanan sudah saya buka.\n\nAsuransi & BPJS Kesehatan:\n${infoPelayanan.asuransiBPJS.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
 
-      if (low.includes("besuk") || low.includes("jenguk") || low.includes("rawat inap") || low.includes("jam kunjungan")) {
+      if (low.includes("besuk") || low.includes("jenguk") || low.includes("rawat inap") || low.includes("jam kunjungan")) {;
         appendMessage({
           role: "bot",
-          trace: "Prioritas 2: info jam besuk",
-          text: `Jam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
+          trace: "Prioritas 2: info jam besuk -> buka #informasi",
+          text: `Panel Informasi Pelayanan sudah saya buka.\n\nJam Besuk Pasien Rawat Inap:\n${infoPelayanan.jamBesuk.isi.map((s) => `• ${s}`).join("\n")}`
         });
         return;
       }
@@ -1572,7 +1494,7 @@
         appendMessage({
           role: "bot",
           trace: "Prioritas 2: resetJadwalUI()",
-          text: "Filter jadwal dokter sudah direset sehingga seluruh jadwal kembali tampil."
+          text: "Filter jadwal dokter sudah saya reset sehingga seluruh 10 jadwal dummy kembali tampil di panel Jadwal Dokter."
         });
         return;
       }
@@ -1581,20 +1503,20 @@
       if (cocokDokter.length > 0) {
         const hari = deteksiHari(text);
         const hasil = hari ? cocokDokter.filter((d) => d.hari === hari) : cocokDokter;
-        const listFinal = hasil.length > 0 ? hasil : cocokDokter;
         filterJadwalUI({
-          poli: listFinal[0].spesialisasi_poli,
+          poli: hasil.length === 1 ? hasil[0].spesialisasi_poli : "",
           hari,
-          keyword: listFinal[0].nama_dokter
+          keyword: hasil.length === 0 ? "" : text.replace(/jadwal|dokter|cari/gi, "").trim()
         }, true);
 
+        const listFinal = hasil.length > 0 ? hasil : cocokDokter;
         appendMessage({
           role: "bot",
           trace: "Prioritas 3: pencarian nama dokter -> filterJadwalUI()",
-          text: `Jadwal dokter yang ditemukan:\n\n${formatDaftarJadwal(listFinal)}\n\nIngin menyusun draf pendaftaran?`,
+          text: `Saya menemukan jadwal dokter yang relevan di data lokal RS DARIKITA:\n\n${formatDaftarJadwal(listFinal)}\n\nCatatan non-diagnosis: Informasi ini hanya membantu pencarian jadwal praktik, bukan diagnosis medis.\nApakah Anda ingin saya bantu buatkan draf pendaftaran untuk jadwal tersebut?`,
           actions: [{
             label: "Draf Daftar",
-            onClick: () => mulaiDaftarPrefilled(listFinal[0].spesialisasi_poli, listFinal[0].hari, "")
+            onClick: () => mulaiDaftarPrefilled(listFinal[0].spesialisasi_poli, listFinal[0].hari, listFinal[0].nama_dokter)
           }]
         });
         return;
@@ -1609,22 +1531,22 @@
         if (hasil.length > 0) {
           appendMessage({
             role: "bot",
-            trace: `Prioritas 3: sinonim keluhan/poli (${poliTerdeteksi}) -> filterJadwalUI`,
-            text: `Untuk kebutuhan tersebut, tersedia jadwal di Poli ${poliTerdeteksi}:\n\n${formatDaftarJadwal(hasil)}\n\nIngin membuat draf pendaftaran dan memilih dokter?`,
+            trace: `Prioritas 3: sinonim keluhan/poli (${poliTerdeteksi}${hariTerdeteksi ? ", " + hariTerdeteksi : ""}) -> cariJadwal + filterJadwalUI`,
+            text: `Halo, terima kasih sudah berbagi informasi. Untuk kebutuhan tersebut, Anda dapat mempertimbangkan konsultasi ke Poli ${poliTerdeteksi}.\n\nBerikut jadwal yang tersedia di data lokal:\n${formatDaftarJadwal(hasil)}\n\nCatatan non-diagnosis: KITA bukan tenaga medis dan tidak memberikan diagnosis. Silakan periksa langsung dengan dokter.\nJika cocok, Anda bisa klik tombol di bawah untuk membuat draf pendaftaran.`,
             actions: [{
               label: "Draf Daftar",
-              onClick: () => mulaiDaftarPrefilled(poliTerdeteksi, hariTerdeteksi, "")
+              onClick: () => mulaiDaftarPrefilled(hasil[0].spesialisasi_poli, hasil[0].hari, hasil[0].nama_dokter)
             }]
           });
         } else {
           const semuaPoli = cariJadwal({ poli: poliTerdeteksi });
           appendMessage({
             role: "bot",
-            trace: `Prioritas 3: Poli ${poliTerdeteksi} (hari ${hariTerdeteksi} kosong)`,
-            text: `Tidak ada jadwal Poli ${poliTerdeteksi} pada hari ${hariTerdeteksi}.${semuaPoli.length > 0 ? `\n\nJadwal Poli ${poliTerdeteksi} lainnya:\n${formatDaftarJadwal(semuaPoli)}` : ""}`,
+            trace: `Prioritas 3: Poli ${poliTerdeteksi} (hari ${hariTerdeteksi} tidak tersedia)`,
+            text: `Saat ini tidak ada jadwal Poli ${poliTerdeteksi} di hari ${hariTerdeteksi} pada data dummy kami.${semuaPoli.length > 0 ? `\n\nJadwal Poli ${poliTerdeteksi} yang tersedia:\n${formatDaftarJadwal(semuaPoli)}` : "\n\nBelum ada jadwal yang tercatat untuk poli tersebut pada data lokal."}\n\nCatatan non-diagnosis: Informasi ini bersifat administratif untuk membantu pencarian jadwal.`,
             actions: semuaPoli.length > 0 ? [{
               label: "Draf Daftar",
-              onClick: () => mulaiDaftarPrefilled(poliTerdeteksi, "", "")
+              onClick: () => mulaiDaftarPrefilled(semuaPoli[0].spesialisasi_poli, semuaPoli[0].hari, semuaPoli[0].nama_dokter)
             }] : []
           });
         }
@@ -1639,8 +1561,8 @@
 
       appendMessage({
         role: "bot",
-        trace: "Prioritas 5: fallback",
-        text: "Belum ada rujukan yang cocok di data jadwal lokal.\n• Cari poli (contoh: 'Poli Kandungan', 'Penyakit Dalam')\n• Info alur pendaftaran, BPJS/asuransi, jam besuk, atau IGD\n• Ketik 'daftar' untuk menyusun draf pendaftaran"
+        trace: "Prioritas 5: fallback jujur",
+        text: "Maaf, saya belum menemukan rujukan yang tepat untuk pertanyaan tersebut di data lokal RS DARIKITA.\n\nHal yang bisa saya bantu saat ini:\n• Cari jadwal poli (contoh: 'Poli Kandungan', 'Penyakit Dalam')\n• Cari berdasarkan keluhan umum (contoh: 'sakit gigi', 'vertigo')\n• Info alur pendaftaran, BPJS/asuransi, jam besuk, atau IGD\n• Menyusun draf pendaftaran dummy (ketik 'daftar')"
       });
     }
 
@@ -1729,7 +1651,7 @@
     appendMessage({
       role: "bot",
       trace: "init -> siap lokal",
-      text: "Halo! Saya KITA, asisten lokal RS DARIKITA.\nSilakan tanya jadwal dokter, sebutkan keluhan umum untuk rekomendasi poli, cek alur pendaftaran/BPJS/jam besuk, atau ketik 'daftar' untuk menyusun draf WhatsApp."
+      text: "Halo! Saya KITA, asisten lokal RS DARIKITA.\nSilakan tanya jadwal dokter, sebutkan keluhan umum untuk rekomendasi poli, cek alur pendaftaran/BPJS/jam besuk, atau ketik 'daftar' untuk menyusun draf WhatsApp dummy."
     });
   </script>
 </body>
