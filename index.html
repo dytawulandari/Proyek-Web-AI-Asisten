@@ -1566,9 +1566,9 @@
             trace: `Prioritas 3: Poli ${poliTerdeteksi} (hari ${hariTerdeteksi} tidak tersedia)`,
             text: `Saat ini tidak ada jadwal Poli ${poliTerdeteksi} di hari ${hariTerdeteksi} pada data kami.${semuaPoli.length > 0 ? `\n\nJadwal Poli ${poliTerdeteksi} yang tersedia:\n${formatDaftarJadwal(semuaPoli)}` : "\n\nBelum ada jadwal yang tercatat untuk poli tersebut."}\n\nCatatan non-diagnosis: Informasi ini bersifat administratif untuk membantu pencarian jadwal.`,
             actions: semuaPoli.length > 0 ? [{
+              actions: [{
               label: "Draf Daftar",
-              onClick: () => mulaiDaftarPrefilled(semuaPoli[0].spesialisasi_poli, semuaPoli[0].hari, semuaPoli[0].nama_dokter)
-            }] : []
+              onClick: () => mulaiDaftarPrefilled(poliTerdeteksi, "", ""}] : []
           });
         }
         return;
